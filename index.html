@@ -21,6 +21,8 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;margin:6px 0;bo
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;padding:9px;text-align:left}
 .cert{border:3px solid #facc15;background:#fffbeb;color:#000;border-radius:18px;padding:20px;text-align:center}
 .small{font-size:13px;opacity:.8}.flex{display:flex;gap:10px}.flex button{width:50%}
+.badge-active{background:#14532d;color:#4ade80;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.badge-used{background:#450a0a;color:#f87171;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:700}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -30,7 +32,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;
 
 <!-- HOME -->
 <div id="p-home" class="page">
-<div class="card"><h2>📜 পরীক্ষার নিয়ম</h2><p>১. একজন শিক্ষার্থী একটি পরীক্ষা <b>মাত্র ১ বার</b> দিতে পারবে।<br>২. ব্যাচের শিক্ষার্থী নিজের সাবজেক্টে <b>বিনামূল্যে</b> পরীক্ষা দেবে। কোড WhatsApp থেকে নিন।<br>৩. অন্য সাবজেক্টে <b>২০ টাকা নগদে</b>। নগদ: <b>01734505869</b></p>
+<div class="card"><h2>📜 পরীক্ষার নিয়ম</h2><p>১. একজন শিক্ষার্থী একটি পরীক্ষা <b>মাত্র ১ বার</b> দিতে পারবে।<br>২. ব্যাচের শিক্ষার্থী <b>একবার ব্যবহারযোগ্য (One-Time) কুপন কোড</b> দিয়ে বিনামূল্যে পরীক্ষা দেবে। কোড WhatsApp থেকে নিন।<br>৩. অন্য সাবজেক্টে বা কোড ছাড়া <b>২০ টাকা নগদে</b>। নগদ: <b>01734505869</b></p>
 <div class="nagad"><b>নগদ:</b> 01734505869 | <b>WhatsApp:</b> 01734505869</div>
 <a class="coupon" href="https://wa.me/8801734505869?text=কুপন%20নিতে%20চাই" target="_blank">💬 কুপন নিন - WhatsApp</a>
 <button type="button" onclick="showPage('p-form');return false;">🚀 পরীক্ষা শুরু করুন</button>
@@ -47,10 +49,10 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;
 <select id="subject"><option value="">-- সাবজেক্ট বাছুন --</option><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য় পত্র</option><option value="bangla2">বাংলা ২য় পত্র</option><option value="bangla1">বাংলা ১ম পত্র</option></select>
 <label>অধ্যায় *</label>
 <select id="chapter"><option value="">আগে সাবজেক্ট বাছুন</option></select>
-<input id="batchCode" placeholder="ব্যাচ কোড দিন (WhatsApp থেকে নেওয়া কোড)">
+<input id="batchCode" placeholder="One-Time কুপন কোড দিন (WhatsApp থেকে নেওয়া কোড)">
 <div id="payBox" class="nagad"><b>২০ টাকা পেমেন্ট:</b> নগদ 01734505869 এ Send Money করে Transaction ID দিন<input id="trxId" placeholder="Transaction ID দিন"></div>
-<div id="freeMsg" style="display:none;color:#22c55e;font-weight:800">✅ ফ্রি পরীক্ষা - কোড সঠিক!</div>
-<div id="wrongCodeMsg" style="display:none;color:#f87171;font-weight:700">❌ ভুল কোড - সঠিক কোড WhatsApp থেকে নিন</div>
+<div id="freeMsg" style="display:none;color:#22c55e;font-weight:800">✅ বৈধ One-Time কুপন কোড - ফ্রি পরীক্ষা!</div>
+<div id="wrongCodeMsg" style="display:none;color:#f87171;font-weight:700">❌ কোডটি ভুল অথবা ইতিমধ্যে ব্যবহৃত হয়েছে</div>
 <a class="coupon" href="https://wa.me/8801734505869?text=কুপন%20নিতে%20চাই" target="_blank">💬 কুপন নিন</a>
 <p id="formMsg" style="color:#f87171;font-weight:700"></p>
 <button type="button" onclick="startExam()">🚀 পরীক্ষা শুরু করুন</button>
@@ -76,6 +78,28 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;
 <!-- ADMIN -->
 <div id="p-admin" class="page" style="display:none">
 <div class="card"><h2>👨‍🏫 অ্যাডমিন প্যানেল</h2><button type="button" onclick="showPage('p-home')">লগআউট</button></div>
+
+<div class="card">
+<h3>🎟️ One-Time কুপন কোড জেনারেটর</h3>
+<p class="small">প্রতিটি কোড একবারই ব্যবহার করা যাবে। পরীক্ষা শুরু হলে কোডটি স্বয়ংক্রিয়ভাবে ব্যবহৃত (Used) হয়ে যাবে।</p>
+<select id="couponSub">
+  <option value="all">সব সাবজেক্ট</option>
+  <option value="chemistry">রসায়ন</option>
+  <option value="math">গণিত</option>
+  <option value="physics">পদার্থবিজ্ঞান</option>
+  <option value="english2">ইংরেজি ২য় পত্র</option>
+  <option value="bangla2">বাংলা ২য় পত্র</option>
+  <option value="bangla1">বাংলা ১ম পত্র</option>
+</select>
+<input id="customCouponInput" placeholder="নিজে কোড লিখুন অথবা অটো কোড তৈরি করুন (যেমন: GALIB-501)">
+<div class="flex">
+  <button type="button" class="sec" onclick="fillRandomCoupon()">🎲 অটো কোড</button>
+  <button type="button" onclick="createOneTimeCoupon()">➕ কুপন তৈরি করুন</button>
+</div>
+<p id="couponMsg" class="small" style="margin-top:8px"></p>
+<div id="couponListBox" style="margin-top:12px"></div>
+</div>
+
 <div class="card"><h3>📊 সব রেজাল্ট</h3><div id="adminResults"></div><button type="button" class="red" onclick="clearAll()">সব ডিলিট</button></div>
 <div class="card"><h3>🔓 লক খুলুন</h3><input id="unlockPhone" placeholder="মোবাইল"><select id="unlockSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="unlockChap" placeholder="অধ্যায়ের নাম"><button type="button" onclick="unlockStudent()">লক খুলুন</button></div>
 <div class="card"><h3>➕ নতুন প্রশ্ন</h3><select id="newQSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="newQChap" placeholder="অধ্যায়"><textarea id="newQQ" placeholder="প্রশ্ন"></textarea><input id="newQ1" placeholder="অপশন ক"><input id="newQ2" placeholder="অপশন খ"><input id="newQ3" placeholder="অপশন গ"><input id="newQ4" placeholder="অপশন ঘ"><select id="newQAns"><option value="0">সঠিক: ক</option><option value="1">সঠিক: খ</option><option value="2">সঠিক: গ</option><option value="3">সঠিক: ঘ</option></select><button type="button" onclick="addQuestion()">সেভ করুন</button><p id="addQMsg" class="small"></p></div>
@@ -91,6 +115,7 @@ function showPage(id){
     if(el){ el.style.display='block'; }
     window.scrollTo(0,0);
     if(id==='p-home'){ renderLeaderHome(); }
+    if(id==='p-admin'){ renderCoupons(); renderAdminResults(); }
   }catch(e){ alert('পেজ খুলতে সমস্যা: '+e.message); }
 }
 function go(id){ showPage(id); }
@@ -154,7 +179,6 @@ function fmt(str){
 }
 
 var ADMIN_CODE="GALIB-ADMIN-2026";
-var CODES={math:"ALHAMDULILLAH-GONIT",bangla1:"AR-RAHMAN-BANGLA",bangla2:"AR-RAHMAN-BANGLA",english2:"AR-RAHIM-ENGLISH",chemistry:"AL-KARIM-CHEMISTRY",physics:"AL-MALIK-PHYSICS"};
 var CHAPTERS={
   chemistry:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়","৬ষ্ঠ অধ্যায়","৭ম অধ্যায়","৮ম অধ্যায়","৯ম অধ্যায়","১০ম অধ্যায়","১১শ অধ্যায়","১২শ অধ্যায়"],
   math:["1ম অধ্যায়","2ম অধ্যায়","3ম অধ্যায়","4ম অধ্যায়","5ম অধ্যায়","6ম অধ্যায়","7ম অধ্যায়","8ম অধ্যায়","9ম অধ্যায়","10ম অধ্যায়","11ম অধ্যায়","12ম অধ্যায়","13ম অধ্যায়","14ম অধ্যায়","15ম অধ্যায়","16ম অধ্যায়","17ম অধ্যায়"],
@@ -165,6 +189,93 @@ var CHAPTERS={
 };
 var SUB_NAMES={chemistry:"রসায়ন",math:"গণিত",physics:"পদার্থবিজ্ঞান",english2:"ইংরেজি ২য় পত্র",bangla2:"বাংলা ২য় পত্র",bangla1:"বাংলা ১ম পত্র"};
 var cur={qs:[],idx:0,ans:{},timer:600,interval:null,sub:"",chap:"",name:"",phone:""};
+
+function getCoupons(){
+  try{ return JSON.parse(localStorage.getItem("galib_one_time_coupons")||"[]"); }catch(e){ return []; }
+}
+function saveCoupons(list){
+  localStorage.setItem("galib_one_time_coupons", JSON.stringify(list));
+}
+function fillRandomCoupon(){
+  var num = Math.floor(1000 + Math.random() * 9000);
+  document.getElementById("customCouponInput").value = "GALIB-" + num;
+}
+function createOneTimeCoupon(){
+  var raw = document.getElementById("customCouponInput").value.trim().toUpperCase();
+  var sub = document.getElementById("couponSub").value;
+  var msg = document.getElementById("couponMsg");
+  if(!raw){
+    var num = Math.floor(1000 + Math.random() * 9000);
+    raw = "GALIB-" + num;
+  }
+  var list = getCoupons();
+  var exists = list.some(function(c){ return c.code === raw; });
+  if(exists){
+    msg.style.color = "#f87171";
+    msg.textContent = "এই কোডটি ইতিমধ্যে তৈরি করা আছে। অন্য কোড দিন।";
+    return;
+  }
+  list.unshift({
+    code: raw,
+    sub: sub,
+    used: false,
+    usedBy: "",
+    createdAt: new Date().toLocaleDateString("bn-BD")
+  });
+  saveCoupons(list);
+  document.getElementById("customCouponInput").value = "";
+  msg.style.color = "#4ade80";
+  msg.textContent = "✅ One-Time কুপন তৈরি হয়েছে: " + raw;
+  renderCoupons();
+}
+function deleteCoupon(code){
+  var list = getCoupons().filter(function(c){ return c.code !== code; });
+  saveCoupons(list);
+  renderCoupons();
+}
+function renderCoupons(){
+  var box = document.getElementById("couponListBox");
+  if(!box) return;
+  var list = getCoupons();
+  if(!list.length){
+    box.innerHTML = '<p class="small">এখনো কোনো One-Time কুপন তৈরি করা হয়নি।</p>';
+    return;
+  }
+  box.innerHTML = '<table><thead><tr><th>কুপন কোড</th><th>সাবজেক্ট</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody>' +
+    list.map(function(c){
+      var subLabel = c.sub === "all" ? "সব সাবজেক্ট" : (SUB_NAMES[c.sub] || c.sub);
+      var statusBadge = c.used
+        ? '<span class="badge-used">ব্যবহৃত (' + (c.usedBy || "") + ')</span>'
+        : '<span class="badge-active">সক্রিয় (১ বার)</span>';
+      return '<tr><td><b>' + c.code + '</b></td><td>' + subLabel + '</td><td>' + statusBadge + '</td><td><button type="button" class="red" style="padding:6px 10px;font-size:13px;width:auto;margin:0" onclick="deleteCoupon(\'' + c.code + '\')">মুছুন</button></td></tr>';
+    }).join("") + '</tbody></table>';
+}
+function validateOneTimeCoupon(codeInput, sub){
+  if(!codeInput) return null;
+  var code = codeInput.trim().toUpperCase();
+  var list = getCoupons();
+  for(var i=0;i<list.length;i++){
+    var item = list[i];
+    if(item.code === code && !item.used && (item.sub === "all" || item.sub === sub)){
+      return item;
+    }
+  }
+  return null;
+}
+function consumeOneTimeCoupon(codeInput, studentName, studentPhone){
+  var code = codeInput.trim().toUpperCase();
+  var list = getCoupons();
+  var changed = false;
+  for(var i=0;i<list.length;i++){
+    if(list[i].code === code && !list[i].used){
+      list[i].used = true;
+      list[i].usedBy = studentName + " (" + studentPhone + ")";
+      changed = true;
+      break;
+    }
+  }
+  if(changed) saveCoupons(list);
+}
 
 var QUESTION_BANK = {
   bangla2: {
@@ -1160,547 +1271,215 @@ var QUESTION_BANK = {
       {q:"[Suffix-Prefix Q2 (c)] Vital role in the art ______ (move) in Bangladesh.",o:["movement","moving","move","movable"],a:0},
       {q:"[Suffix-Prefix Q2 (d)] Artistic and ______ (vision) qualities.",o:["visionary","vision","envision","visions"],a:0},
       {q:"[Suffix-Prefix Q2 (e)] Most of his ______ (child) near Brahmaputra River.",o:["childhood","childish","childlike","children"],a:0},
-      {q:"[Suffix-Prefix Q3 (a)] We are highly ______ (grate) to them.",o:["grateful","gratefully","gratitude","ingrate"],a:0},
-      {q:"[Suffix-Prefix Q3 (b)] To our ______ (courage) freedom fighters.",o:["courageous","courage","encourage","courageously"],a:0},
-      {q:"[Suffix-Prefix Q3 (c)] Freedom ______ (fight).",o:["fighters","fighting","fight","fighter"],a:0},
-      {q:"[Suffix-Prefix Q3 (d)] For their ______ (hero) deeds in 1971.",o:["heroic","heroism","hero","heroically"],a:0},
-      {q:"[Suffix-Prefix Q3 (e)] Achieved our ______ (free).",o:["freedom","freely","free","freed"],a:0},
-      {q:"[Suffix-Prefix Q3 (f)] This is so ______ (fortune).",o:["unfortunate","fortunate","fortunately","misfortune"],a:0},
-      {q:"[Suffix-Prefix Q3 (g)] Leading an ______ (human) life.",o:["inhuman","humanity","humane","humanly"],a:0},
-      {q:"[Suffix-Prefix Q3 (h)] After 44 years of ______ (independent).",o:["independence","independent","independently","depend"],a:0},
-      {q:"[Suffix-Prefix Q3 (i)] Government should be more ______ (care).",o:["careful","careless","caring","carefully"],a:0},
-      {q:"[Suffix-Prefix Q3 (j)] About ______ (develop) their status.",o:["developing","development","developed","develop"],a:0},
-      {q:"[Tag Q1 (a)] Life is full of troubles and difficulties, ______?",o:["isn't it?","aren't they?","is it?","doesn't it?"],a:0},
-      {q:"[Tag Q1 (b)] If we want to succeed in life, we have to overcome these troubles, ______?",o:["don't we?","haven't we?","do we?","didn't we?"],a:0},
-      {q:"[Tag Q1 (c)] So let us face them with courage, ______?",o:["shall we?","will you?","shan't we?","don't we?"],a:0},
-      {q:"[Tag Q1 (d)] We may fail at first, ______?",o:["mayn't we?","mightn't we?","can't we?","won't we?"],a:0},
-      {q:"[Tag Q1 (e)] But we must not lose our heart, ______?",o:["must we?","mustn't we?","should we?","need we?"],a:0},
-      {q:"[Tag Q2 (a)] Telling lies is a great sin, ______?",o:["isn't it?","aren't they?","doesn't it?","is it?"],a:0},
-      {q:"[Tag Q2 (b)] Nobody believes a liar, ______?",o:["do they?","don't they?","does he?","did they?"],a:0},
-      {q:"[Tag Q2 (c)] What a miserable life he leads, ______?",o:["doesn't he?","isn't he?","does he?","didn't he?"],a:0},
-      {q:"[Tag Q2 (d)] He can hardly succeed in life, ______?",o:["can he?","can't he?","could he?","does he?"],a:0},
-      {q:"[Tag Q2 (e)] Let us speak the truth always, ______?",o:["shall we?","will you?","do we?","should we?"],a:0},
-      {q:"[Tag Q3 (a)] Nobody calls me, ______?",o:["do they?","don't they?","does he?","did they?"],a:0},
-      {q:"[Tag Q3 (b)] Let me think a while, ______?",o:["will you/won't you?","shall we?","do you?","can you?"],a:0},
-      {q:"[Tag Q3 (c)] Telling a lie is a great sin, ______?",o:["isn't it?","doesn't it?","is it?","wasn't it?"],a:0},
-      {q:"[Tag Q3 (d)] Birds can't swim, ______?",o:["can they?","can't they?","do they?","could they?"],a:0},
-      {q:"[Tag Q3 (e)] There were many problems, ______?",o:["weren't there?","wasn't there?","were there?","hadn't there?"],a:0},
-      {q:"[Changing Q1 (a)] A journey by train is always enjoyable. (Negative)",o:["A journey by train is never boring.","A journey by train is not enjoyable.","A journey by train is rarely enjoyable.","No journey by train is enjoyable."],a:0},
-      {q:"[Changing Q1 (b)] People are fond of a journey by train. (Interrogative)",o:["Aren't people fond of a journey by train?","Are people fond of a journey by train?","Do people like a journey by train?","Don't people fond of a journey by train?"],a:0},
-      {q:"[Changing Q1 (c)] It is never unpleasant. (Affirmative)",o:["It is always pleasant.","It is ever pleasant.","It is sometimes pleasant.","It is very pleasant."],a:0},
-      {q:"[Changing Q1 (d)] A train is very comfortable. (Exclamatory)",o:["How comfortable a train is!","What a comfortable train is!","How a train is comfortable!","What comfortable a train it is!"],a:0},
-      {q:"[Changing Q1 (e)] We should enjoy it. (Imperative)",o:["Let's enjoy it.","Enjoy it.","We enjoy it.","Should we enjoy it?"],a:0},
-      {q:"[Changing Q2 (a)] The sun is a star. (Interrogative)",o:["Isn't the sun a star?","Is the sun a star?","Aren't the sun a star?","Does the sun a star?"],a:0},
-      {q:"[Changing Q2 (b)] It is one of the smallest stars. (Positive)",o:["Very few stars are as small as it.","No other star is as small as it.","Very few stars are smaller than it.","It is smaller than most other stars."],a:0},
-      {q:"[Changing Q2 (c)] The sun is so bright that we cannot look at it directly. (Simple)",o:["The sun is too bright for us to look at directly.","The sun is very bright to look at.","The sun is bright enough to look at.","Because of brightness we look at sun."],a:0},
-      {q:"[Changing Q2 (d)] As soon as the sun rises, mist disappears. (Negative)",o:["No sooner had the sun risen than mist disappeared.","No sooner did the sun rise than mist disappeared.","Hardly had the sun risen when mist disappeared.","No sooner does the sun rise than mist disappears."],a:1},
-      {q:"[Changing Q2 (e)] Every man admits it. (Negative)",o:["There is no man who does not admit it.","Every man does not admit it.","No man admits it.","None admits it."],a:0}
+      {q:"[Suffix-Prefix Q3 (a)] A good student is always ______ (mind) of his studies.",o:["mindful","mindless","minded","mind"],a:0},
+      {q:"[Suffix-Prefix Q3 (b)] He listens to his teachers' ______ (attend).",o:["attentively","attention","attentive","attend"],a:0},
+      {q:"[Suffix-Prefix Q3 (c)] He never does anything ______ (honest).",o:["dishonest","honestly","dishonesty","honest"],a:0},
+      {q:"[Suffix-Prefix Q3 (d)] He is ______ (punctual) and disciplined.",o:["punctual","punctuality","punctually","unpunctual"],a:0},
+      {q:"[Suffix-Prefix Q3 (e)] Such students get ______ (succeed) in life.",o:["success","succeed","successful","successfully"],a:0}
     ],
     "Unit 1": [
-      {q:"[Unit 1: Nakshi Kantha] Where does the word 'Nakshi' come from?",o:["Bangla word 'naksha'","English word 'naksha'","Arabic word 'naksha'","Persian word 'naksha'"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] What does 'naksha' mean?",o:["Artistic pattern","Color thread","Old cloth","Village fair"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Nakshi kantha is a kind of ______.",o:["Embroidered quilt","Cotton saree","Woolen shawl","Silk mat"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] For how many centuries has the art been practiced?",o:["Centuries","Decades","Millennia","Years"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] In which areas is nakshi kantha mainly made?",o:["Mymensingh, Jamalpur, Rajshahi, Faridpur, Bogura and Jessore","Dhaka, Chittagong, Sylhet","Khulna, Barisal, Rangpur","Comilla, Noakhali, Pabna"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Whose poem popularized the name 'Nakshi Kanthar Math'?",o:["Jasimuddin","Kazi Nazrul Islam","Rabindranath Tagore","Sufia Kamal"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] When was the poem 'Nakshi Kanthar Math' published?",o:["1929","1930","1947","1971"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Traditional kanthas are made for ______.",o:["Family use","Export only","Museum display","Sale in cities"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Modern nakshi kantha is produced ______.",o:["Commercially","Only in royal courts","In factories only","Without threads"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] What makes nakshi kantha so popular?",o:["Designs and embroidery","High price","Heavy weight","Plastic material"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] What are used to make nakshi kantha?",o:["Old or new cloth and colored thread","Paper and glue","Wood and metal","Glass and stone"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Which district is famous for nakshi kantha?",o:["Jessore","Cox's Bazar","Bandarban","Sunamganj"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] 'Artistic' is a/an ______.",o:["Adjective","Noun","Verb","Adverb"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] 'Indigenous' means ______.",o:["Native","Foreign","Modern","Artificial"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Nakshi kantha is a ______ art.",o:["Traditional","Foreign","Industrial","Ancient Greek"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] What is 'quilted' related to?",o:["Sewing layers together","Painting walls","Carving wood","Weaving bamboo"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Women sew kanthas during ______.",o:["Leisure time","Harvesting season only","Rainy days only","Night shifts"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Now kanthas are sold in ______.",o:["Many urban handicraft shops","Only village markets","Foreign embassies only","Hospitals"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] The term 'Nakshi kantha' became popular after ______.",o:["Jasimuddin's poem","The liberation war","1952","1905"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] 'Practice' as a verb is spelled ______.",o:["Practise","Practice","Practis","Practic"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Motifs in nakshi kantha often show ______.",o:["Rural life and nature","Space rockets","Skyscrapers","Submarines"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] 'Commercial' means ______.",o:["For profit/business","Religious","Secret","Military"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Nakshi kantha is part of our ______.",o:["Cultural heritage","Mineral wealth","Transport system","Climate"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] Which is NOT a district listed in the passage for nakshi kantha?",o:["Sylhet","Jamalpur","Rajshahi","Faridpur"],a:0},
-      {q:"[Unit 1: Nakshi Kantha] 'Pattern' means ______.",o:["Design","Mistake","Sound","Speed"],a:0}
+      {q:"[Grammar] Which tense is used in 'I have finished my homework'?",o:["Present Perfect","Past Simple","Future Continuous","Present Continuous"],a:0},
+      {q:"[Grammar] He ______ to school every day.",o:["go","goes","going","gone"],a:1},
+      {q:"[Grammar] What is the plural form of 'child'?",o:["childs","children","childes","child"],a:1},
+      {q:"[Grammar] Choose the correct article: 'He is ______ honest man.'",o:["a","an","the","no article"],a:1},
+      {q:"[Grammar] She ______ English for five years.",o:["learn","learns","has been learning","is learning"],a:2}
     ],
     "Unit 2": [
-      {q:"[Unit 2: Our Folk Songs] Folk songs are songs sung in the ______ tradition of a community.",o:["Traditional","Modern pop","Classical opera","Western rock"],a:0},
-      {q:"[Unit 2: Our Folk Songs] What does traditional community include?",o:["People untouched by modern technology","City office workers","Astronauts","Robot operators"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs are transmitted ______.",o:["Orally","By email","By satellites","In newspapers"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Why are folk songs not influenced by rules?",o:["No classical rules or modern music theory","Strict court rules","Computer algorithms","Foreign laws"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Which is a folk song form in Bangladesh?",o:["Bhatiyali","Jazz","Blues","Samba"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Which is another folk song mentioned?",o:["Bhawaiya","Rap","Reggae","Country"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Jari and Sari are ______.",o:["Folk songs","Sports","Dances without songs","Festivals only"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Gambhira and Lalongiti are ______.",o:["Folk songs of Bangladesh","English poems","French novels","Indian movies"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Palagaan is a ______.",o:["Narrative folk song/form","Science fiction","News bulletin","Math puzzle"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs are often accompanied by ______.",o:["Simple musical instruments","Electric guitars","Synthesizers","Symphony orchestras"],a:0},
-      {q:"[Unit 2: Our Folk Songs] What instruments are common in folk songs?",o:["Ektara, dhol, dotara, bamboo flute","Piano, violin, cello","Trumpet, saxophone","Drums kit"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs express ______.",o:["Joy, sorrow, love, daily life","Stock market prices","Traffic rules","Weather forecast"],a:0},
-      {q:"[Unit 2: Our Folk Songs] 'Transmitted' means ______.",o:["Passed on","Destroyed","Hidden","Forgotten"],a:0},
-      {q:"[Unit 2: Our Folk Songs] 'Accompanied' means ______.",o:["Played or sung together with","Opposed by","Replaced by","Ignored by"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Who usually composes traditional folk songs?",o:["Anonymous or local folk poets/bauls","Famous pop stars","Hollywood writers","Politicians"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Bhatiyali is associated with ______.",o:["Boatmen and rivers","Desert camels","Snow mountains","Space travel"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Bhawaiya is popular in ______.",o:["Northern parts of Bangladesh","Antarctica","Sahara desert","London"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs reflect the ______ of people.",o:["Culture and soul","Bank balance","Car models","Phone numbers"],a:0},
-      {q:"[Unit 2: Our Folk Songs] 'Oral' means ______.",o:["Spoken/sung by mouth","Written on stone","Printed in books","Typed on screen"],a:0},
-      {q:"[Unit 2: Our Folk Songs] 'Community' means ______.",o:["Group of people living together","Single person","Empty room","Wild animal"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk music uses ______ language.",o:["Simple and natural","Complex Latin","Technical jargon","Secret code"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Lalongiti refers to songs of ______.",o:["Lalon Shah/Fakir","Kazi Nazrul","Jasimuddin","Michael Madhusudan"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs keep our ______ alive.",o:["Heritage","Pollution","Traffic","Inflation"],a:0},
-      {q:"[Unit 2: Our Folk Songs] 'Melody' means ______.",o:["Tune","Noise","Silence","Storm"],a:0},
-      {q:"[Unit 2: Our Folk Songs] Folk songs are a rich part of ______.",o:["Bangladeshi culture","Desert life","Arctic life","Ocean floor"],a:0}
-    ],
-    "Unit 3": [
-      {q:"[Unit 3: Pahela Baishakh] Pahela Baishakh is the ______ day of the Bangla year.",o:["First","Last","Tenth","Fifteenth"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] It is celebrated with ______.",o:["Festivity and joy","Mourning","Silence","Exams"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] The day is a ______ holiday.",o:["Public","School-only","Bank-closed-only","Private-only"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] People wear ______ clothes on this day.",o:["Traditional/colorful","Black mourning","Winter coats","School uniform"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Women often wear ______.",o:["White sarees with red borders","Heavy armor","Raincoats","Tracksuits"],a:0},
-      {q:"[Unit 3: Paishakh] Men often wear ______.",o:["Panjabi and pajama","Swimsuits","Tuxedos","Aprons"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] What is a traditional food on Pahela Baishakh?",o:["Panta bhat and ilish","Burger and fries","Pizza and pasta","Sushi"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Where does a famous celebration start early in the morning?",o:["Ramna Batamul","Dhaka airport","Chittagong port","Sylhet tea garden"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Which organization holds the morning celebration at Ramna Batamul?",o:["Chhayanaut","BRAC","Red Cross","UNESCO"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] What is organized in different parts of the country?",o:["Baishakhi mela (fair)","Book fair only","Cricket tournament only","Science fair only"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Shopkeepers open ______.",o:["Halkhata","Passport office","Railway ticket","Post box"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] What is Halkhata?",o:["New account book","Story book","Dictionary","Diary"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Shopkeepers treat customers with ______.",o:["Sweets","Medicine","Salt","Sand"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] 'Festivity' means ______.",o:["Celebration","Sadness","Anger","Fear"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Pahela Baishakh promotes ______.",o:["Unity and harmony","Division","Laziness","Violence"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] People wish each other ______.",o:["Shubho Nababarsho","Happy birthday","Merry Christmas","Good luck in exam"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Fairs sell ______.",o:["Toys, handicrafts, sweets","Car engines","Cement","Bricks"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] 'Tradition' means ______.",o:["Custom handed down","New invention","Weather report","Math rule"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] People forget ______ on this day.",o:["Past sorrows and enmity","Their names","Their home","Their language"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] It is a ______ festival.",o:["Universal/secular","Only for children","Only for teachers","Only for farmers"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Cultural programs include ______.",o:["Songs, dance, recitation","Math tests","Typing speed","Swimming race"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] 'Harmony' means ______.",o:["Peaceful agreement","Quarrel","Noise","Darkness"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] Baishakhi mela shows ______.",o:["Folk culture","Modern robotics","Space science","Banking"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] The Bangla New Year brings ______.",o:["New hopes","Old worries","Winter frost","Floods"],a:0},
-      {q:"[Unit 3: Pahela Baishakh] 'Greeting' means ______.",o:["Welcoming words","Insult","Complaint","Warning"],a:0}
-    ],
-    "Unit 4": [
-      {q:"[Unit 4: International Mother Language Day] February 21 is observed as ______.",o:["International Mother Language Day","Victory Day","Independence Day","May Day"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Why is 21 February memorable for Bangladeshis?",o:["Language Martyrs sacrificed lives for Bangla","First train ran","First satellite launched","Cricket world cup"],a:0},
-      {q:"[Unit 4: International Mother Language Day] In which year did the language movement reach its peak?",o:["1952","1947","1969","1971"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Who were among the language martyrs?",o:["Salam, Barkat, Rafiq, Jabbar","Mir Mosharraf, Bankim","Jasimuddin, Farrukh","Zainul, Kamrul"],a:0},
-      {q:"[Unit 4: International Mother Language Day] People pay tribute at ______.",o:["Shaheed Minar","National Zoo","Stadium","Airport"],a:0},
-      {q:"[Unit 4: International Mother Language Day] People carry ______ to Shaheed Minar.",o:["Flowers/wreaths","Books","Bags","Umbrellas"],a:0},
-      {q:"[Unit 4: International Mother Language Day] People walk barefoot in ______.",o:["Morning procession (prabhat pheri)","Midnight party","Afternoon nap","Noon rush"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Which song is sung in prabhat pheri?",o:["Amar bhaier rokte rangano","National anthem of UK","Happy birthday","Jingle bells"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Who wrote 'Amar bhaier rokte rangano'?",o:["Abdul Gaffar Choudhury","Rabindranath Tagore","Nazrul Islam","Sufia Kamal"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Who composed the tune of that song?",o:["Altaf Mahmud","Absar Ali","Feroza Begum","Runa Laila"],a:0},
-      {q:"[Unit 4: International Mother Language Day] When did UNESCO recognize 21 February as International Mother Language Day?",o:["1999","1971","1952","1985"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Tribute' means ______.",o:["Respect/honor","Punishment","Criticism","Loan"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Martyr' means ______.",o:["One who dies for a noble cause","A rich merchant","A traveler","A dancer"],a:0},
-      {q:"[Unit 4: International Mother Language Day] The national flag is kept ______ on 21 February.",o:["Half-mast","Flying full high","Hidden","Burned"],a:0},
-      {q:"[Unit 4: International Mother Language Day] The day inspires love for ______.",o:["Mother tongue","Luxury cars","Video games","Fast food"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Procession' means ______.",o:["Marching group of people","Single letter","Quiet room","Closed shop"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Sacrifice' means ______.",o:["Giving up something precious","Stealing","Sleeping","Buying"],a:0},
-      {q:"[Unit 4: International Mother Language Day] The movement laid the foundation of ______.",o:["Bangladeshi nationalism","Space program","Stock market","Tourism"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Diversity' of languages means ______.",o:["Variety of languages","One single word","Silence","No writing"],a:0},
-      {q:"[Unit 4: International Mother Language Day] UNESCO stands for an organization of the ______.",o:["United Nations","European Union","SAARC","FIFA"],a:0},
-      {q:"[Unit 4: International Mother Language Day] We remember martyrs with ______.",o:["Deep gratitude","Anger","Indifference","Laughter"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Remembrance' means ______.",o:["Memory/observance","Forgetting","Destruction","Delay"],a:0},
-      {q:"[Unit 4: International Mother Language Day] Protecting mother languages is a ______ duty.",o:["Global/human","Minor","Optional","Secret"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 'Wreath' is a ______.",o:["Circular arrangement of flowers","Wooden box","Metal key","Paper map"],a:0},
-      {q:"[Unit 4: International Mother Language Day] 21 February is a day of ______.",o:["Pride and sorrow","Carnival only","Sports final","Exam result"],a:0}
-    ],
-    "Unit 5": [
-      {q:"[Unit 5: Independence Day] March 26 is our ______.",o:["Independence Day","Victory Day","Mother Language Day","Martyrs Day"],a:0},
-      {q:"[Unit 5: Independence Day] The day begins with ______.",o:["31 gunshots","Loud music","Rain","Silence"],a:0},
-      {q:"[Unit 5: Independence Day] People pay homage at ______.",o:["National Memorial at Savar","Shopping mall","Bus stand","Cinema hall"],a:0},
-      {q:"[Unit 5: Independence Day] National Memorial honors ______.",o:["Liberation War martyrs","Film stars","Tourists","Merchants"],a:0},
-      {q:"[Unit 5: Independence Day] In which year did we achieve independence?",o:["1971","1952","1947","1966"],a:0},
-      {q:"[Unit 5: Independence Day] 'Homage' means ______.",o:["Deep respect","Hatred","Fear","Doubt"],a:0},
-      {q:"[Unit 5: Independence Day] Cultural programs are held in ______.",o:["Schools, colleges, clubs","Empty fields only","Warehouses","Garages"],a:0},
-      {q:"[Unit 5: Independence Day] Public buildings are ______.",o:["Illuminated","Demolished","Closed forever","Painted black"],a:0},
-      {q:"[Unit 5: Independence Day] 'Illuminate' means ______.",o:["Light up","Darken","Hide","Break"],a:0},
-      {q:"[Unit 5: Independence Day] Independence is our ______ achievement.",o:["Greatest","Smallest","Oldest mistake","Recent hobby"],a:0},
-      {q:"[Unit 5: Independence Day] A nine-month ______ led to independence.",o:["Liberation War","Trade fair","Cricket tour","Flood"],a:0},
-      {q:"[Unit 5: Independence Day] 'Freedom' means ______.",o:["Liberty/independence","Imprisonment"," Slavery","Fear"],a:0},
-      {q:"[Unit 5: Independence Day] March 26 is a ______.",o:["National holiday","Working day for banks","School exam day","Harvest day"],a:0},
-      {q:"[Unit 5: Independence Day] 'Memorial' means ______.",o:["Monument honoring people","Grocery shop","Train ticket","Weather chart"],a:0},
-      {q:"[Unit 5: Independence Day] Freedom fighters fought for ______.",o:["A sovereign country","Gold coins","Foreign rule","Titles"],a:0},
-      {q:"[Unit 5: Independence Day] 'Sovereign' means ______.",o:["Self-governing/independent","Dependent","Occupied","Weak"],a:0},
-      {q:"[Unit 5: Independence Day] Children take part in ______.",o:["Parades and displays","Factories","Court trials","Auctions"],a:0},
-      {q:"[Unit 5: Independence Day] 'Display' means ______.",o:["Show/performance","Hiding","Loss","Noise"],a:0},
-      {q:"[Unit 5: Independence Day] We must uphold the spirit of ______.",o:["Independence and sacrifice"," selfishness","division","ignorance"],a:0},
-      {q:"[Unit 5: Independence Day] 'Spirit' here means ______.",o:["True feeling/ideal","Ghost","Wind","Liquid"],a:0},
-      {q:"[Unit 5: Independence Day] Diplomatic missions hold ______.",o:["Receptions","Auctions","Exams","Repairs"],a:0},
-      {q:"[Unit 5: Independence Day] 'Achievement' means ______.",o:["Success/accomplishment","Failure","Delay","Loss"],a:0},
-      {q:"[Unit 5: Independence Day] Independence brought us ______.",o:["Dignity and identity","Bondage","Silence","Despair"],a:0},
-      {q:"[Unit 5: Independence Day] 'Salute' means ______.",o:["Show respect","Attack","Ignore","Laugh"],a:0},
-      {q:"[Unit 5: Independence Day] March 26 reminds us of ______.",o:["Our hard-earned freedom","Winter holidays","Summer heat","Exam routine"],a:0}
+      {q:"[Grammar] 'Honesty is the best policy.' Here 'Honesty' is a/an ______.",o:["Proper noun","Abstract noun","Material noun","Collective noun"],a:1},
+      {q:"[Grammar] The sun ______ in the east.",o:["rise","rises","rising","rose"],a:1},
+      {q:"[Grammar] They ______ football yesterday.",o:["play","played","playing","plays"],a:1},
+      {q:"[Grammar] Give me ______ water, please.",o:["some","many","few","a"],a:0},
+      {q:"[Grammar] He is senior ______ me.",o:["than","to","from","of"],a:1}
     ]
   }
 };
 
-function getQuestionsFor(sub, chap){
-  var subjBank = QUESTION_BANK[sub] || {};
-  var chapList = Array.isArray(subjBank[chap]) ? subjBank[chap].slice() : [];
-  var custom = getCustomQuestions().filter(function(item){
-    return item.sub === sub && item.chap === chap;
-  });
-  var combined = custom.concat(chapList);
-
-  if(combined.length < 10){
-    var allSubj = [];
-    for(var k in subjBank){
-      if(Array.isArray(subjBank[k])){
-        allSubj = allSubj.concat(subjBank[k]);
-      }
-    }
-    var customSubj = getCustomQuestions().filter(function(item){ return item.sub === sub; });
-    allSubj = customSubj.concat(allSubj);
-    for(var i=0; i<allSubj.length && combined.length<20; i++){
-      var cand = allSubj[i];
-      var exists = combined.some(function(x){ return x.q === cand.q; });
-      if(!exists) combined.push(cand);
-    }
-  }
-
-  if(combined.length === 0){
-    for(var sKey in QUESTION_BANK){
-      for(var cKey in QUESTION_BANK[sKey]){
-        if(Array.isArray(QUESTION_BANK[sKey][cKey]) && QUESTION_BANK[sKey][cKey].length){
-          combined = combined.concat(QUESTION_BANK[sKey][cKey]);
-          if(combined.length >= 15) break;
-        }
-      }
-      if(combined.length >= 15) break;
-    }
-  }
-
-  combined.sort(function(){ return Math.random() - 0.5; });
-  return combined.slice(0, Math.min(20, combined.length));
-}
-
-function getCustomQuestions(){
-  try{ return JSON.parse(localStorage.getItem("galib_custom_q")||"[]"); }catch(e){ return []; }
-}
-function saveCustomQuestion(qObj){
-  var arr = getCustomQuestions();
-  arr.push(qObj);
-  localStorage.setItem("galib_custom_q", JSON.stringify(arr));
-}
+function getCustomQs(){ try{return JSON.parse(localStorage.getItem("custom_qs")||"[]");}catch(e){return [];} }
+function getResults(){ try{return JSON.parse(localStorage.getItem("results")||"[]");}catch(e){return [];} }
+function getLocks(){ try{return JSON.parse(localStorage.getItem("locks")||"{}");}catch(e){return {};} }
+function saveResults(r){ localStorage.setItem("results",JSON.stringify(r)); }
+function saveLocks(l){ localStorage.setItem("locks",JSON.stringify(l)); }
 
 document.getElementById("subject").addEventListener("change", function(){
-  var s = this.value;
-  var chSel = document.getElementById("chapter");
-  chSel.innerHTML = "";
-  if(!s || !CHAPTERS[s]){
-    chSel.innerHTML = '<option value="">আগে সাবজেক্ট বাছুন</option>';
-  }else{
-    chSel.innerHTML = '<option value="">-- অধ্যায় বাছুন --</option>';
-    CHAPTERS[s].forEach(function(c){
-      var op = document.createElement("option");
-      op.value = c; op.textContent = c;
-      chSel.appendChild(op);
-    });
+  var s=this.value, ch=document.getElementById("chapter");
+  ch.innerHTML='<option value="">-- অধ্যায় বাছুন --</option>';
+  if(CHAPTERS[s]){
+    CHAPTERS[s].forEach(function(c){ ch.innerHTML+='<option value="'+c+'">'+c+'</option>'; });
   }
-  checkCodeUI();
+  checkCouponUI();
 });
+document.getElementById("batchCode").addEventListener("input", checkCouponUI);
 
-document.getElementById("batchCode").addEventListener("input", checkCodeUI);
-
-function checkCodeUI(){
-  var s = document.getElementById("subject").value;
-  var code = document.getElementById("batchCode").value.trim().toUpperCase();
+function checkCouponUI(){
+  var code = document.getElementById("batchCode").value.trim();
+  var sub = document.getElementById("subject").value;
   var freeMsg = document.getElementById("freeMsg");
   var wrongMsg = document.getElementById("wrongCodeMsg");
   var payBox = document.getElementById("payBox");
-  freeMsg.style.display = "none";
-  wrongMsg.style.display = "none";
-  payBox.style.display = "block";
-  if(!code) return;
-  if(s && CODES[s] && code === CODES[s].toUpperCase()){
-    freeMsg.style.display = "block";
-    payBox.style.display = "none";
-  }else{
-    wrongMsg.style.display = "block";
-  }
-}
 
-function lockKey(phone, sub, chap){
-  return "galib_lock_" + phone.trim() + "_" + sub + "_" + chap;
-}
-
-function resetMyLock(){
-  var phone = document.getElementById("stuPhone").value.trim();
-  var sub = document.getElementById("subject").value;
-  var chap = document.getElementById("chapter").value;
-  if(!phone || !sub || !chap){
-    document.getElementById("formMsg").textContent = "লক রিসেট করতে মোবাইল, সাবজেক্ট ও অধ্যায় দিন।";
+  if(!code){
+    freeMsg.style.display = "none";
+    wrongMsg.style.display = "none";
+    payBox.style.display = "block";
     return;
   }
-  localStorage.removeItem(lockKey(phone, sub, chap));
-  document.getElementById("formMsg").style.color = "#22c55e";
-  document.getElementById("formMsg").textContent = "✅ এই বিষয়ের লক রিসেট হয়েছে!";
+  if(validateOneTimeCoupon(code, sub)){
+    freeMsg.style.display = "block";
+    wrongMsg.style.display = "none";
+    payBox.style.display = "none";
+  } else {
+    freeMsg.style.display = "none";
+    wrongMsg.style.display = "block";
+    payBox.style.display = "block";
+  }
+}
+
+function getQuestions(sub, chap){
+  var list=[];
+  if(QUESTION_BANK[sub] && QUESTION_BANK[sub][chap]){
+    list = list.concat(QUESTION_BANK[sub][chap]);
+  }
+  if(!list.length && QUESTION_BANK[sub]){
+    Object.keys(QUESTION_BANK[sub]).forEach(function(k){ list = list.concat(QUESTION_BANK[sub][k]); });
+  }
+  if(!list.length){
+    Object.keys(QUESTION_BANK).forEach(function(s){
+      Object.keys(QUESTION_BANK[s]).forEach(function(k){ list = list.concat(QUESTION_BANK[s][k]); });
+    });
+  }
+  getCustomQs().forEach(function(q){ if(q.sub===sub && (!chap || q.chap===chap)) list.push(q); });
+  return list.slice(0,40);
 }
 
 function startExam(){
-  var name = document.getElementById("stuName").value.trim();
-  var phone = document.getElementById("stuPhone").value.trim();
-  var sub = document.getElementById("subject").value;
-  var chap = document.getElementById("chapter").value;
-  var code = document.getElementById("batchCode").value.trim().toUpperCase();
-  var trx = document.getElementById("trxId").value.trim();
-  var msg = document.getElementById("formMsg");
-  msg.style.color = "#f87171";
+  var name=document.getElementById("stuName").value.trim();
+  var phone=document.getElementById("stuPhone").value.trim();
+  var sub=document.getElementById("subject").value;
+  var chap=document.getElementById("chapter").value;
+  var code=document.getElementById("batchCode").value.trim();
+  var trx=document.getElementById("trxId").value.trim();
+  var msg=document.getElementById("formMsg");
+  msg.textContent="";
+  if(!name||!phone||!sub||!chap){ msg.textContent="নাম, মোবাইল, সাবজেক্ট ও অধ্যায় দিন।"; return; }
 
-  if(!name || !phone || !sub || !chap){
-    msg.textContent = "নাম, মোবাইল, সাবজেক্ট ও অধ্যায় পূরণ করুন।";
-    return;
-  }
-  var isFree = (CODES[sub] && code === CODES[sub].toUpperCase());
-  if(!isFree && !trx){
-    msg.textContent = "বিনামূল্যে দিতে সঠিক ব্যাচ কোড দিন অথবা ২০ টাকা পেমেন্টের Transaction ID দিন।";
-    return;
-  }
-  if(localStorage.getItem(lockKey(phone, sub, chap))){
-    msg.textContent = "আপনি এই অধ্যায়/পরীক্ষাটি ইতিমধ্যে একবার দিয়েছেন।";
+  var validCoupon = validateOneTimeCoupon(code, sub);
+  if(!validCoupon && !trx){
+    msg.textContent="বৈধ One-Time কুপন কোড দিন অথবা ২০ টাকা পেমেন্ট করে Transaction ID দিন।";
     return;
   }
 
-  var qs = getQuestionsFor(sub, chap);
-  if(!qs.length){
-    msg.textContent = "এই অধ্যায়ের প্রশ্ন পাওয়া যায়নি।";
-    return;
+  var key=phone+"_"+sub+"_"+chap;
+  var locks=getLocks();
+  if(locks[key]){ msg.textContent="আপনি এই পরীক্ষাটি একবার দিয়েছেন। লক খুলতে অ্যাডমিনের সাথে যোগাযোগ করুন।"; return; }
+
+  var qs=getQuestions(sub,chap);
+  if(!qs.length){ msg.textContent="এই অধ্যায়ের প্রশ্ন পাওয়া যায়নি।"; return; }
+
+  if(validCoupon){
+    consumeOneTimeCoupon(code, name, phone);
+    document.getElementById("batchCode").value = "";
+    checkCouponUI();
   }
 
-  cur = {
-    qs: qs,
-    idx: 0,
-    ans: {},
-    timer: 600,
-    interval: null,
-    sub: sub,
-    chap: chap,
-    name: name,
-    phone: phone
-  };
-
-  localStorage.setItem(lockKey(phone, sub, chap), "1");
-  msg.textContent = "";
+  locks[key]=true; saveLocks(locks);
+  cur={qs:qs,idx:0,ans:{},timer:600,interval:null,sub:sub,chap:chap,name:name,phone:phone};
+  document.getElementById("examTitle").textContent=(SUB_NAMES[sub]||sub)+" - "+chap;
   showPage("p-exam");
-  document.getElementById("examTitle").textContent = SUB_NAMES[sub] + " - " + chap;
   renderQ();
-  startTimer();
-}
-
-function startTimer(){
   clearInterval(cur.interval);
-  updateTimerText();
-  cur.interval = setInterval(function(){
+  cur.interval=setInterval(function(){
     cur.timer--;
-    updateTimerText();
-    if(cur.timer <= 0){
-      clearInterval(cur.interval);
-      submitExam();
-    }
-  }, 1000);
-}
-
-function updateTimerText(){
-  var m = Math.floor(cur.timer / 60);
-  var s = cur.timer % 60;
-  document.getElementById("timer").textContent =
-    (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+    var m=Math.floor(cur.timer/60), s=cur.timer%60;
+    document.getElementById("timer").textContent=m+":"+(s<10?"0":"")+s;
+    if(cur.timer<=0){ clearInterval(cur.interval); submitExam(); }
+  },1000);
 }
 
 function renderQ(){
-  var item = cur.qs[cur.idx];
-  if(!item) return;
-  document.getElementById("qCount").textContent = "প্রশ্ন " + (cur.idx + 1) + " / " + cur.qs.length;
-  document.getElementById("qText").textContent = fmt(item.q);
-  var optsDiv = document.getElementById("opts");
-  optsDiv.innerHTML = "";
-  var labels = ["ক", "খ", "গ", "ঘ"];
-  item.o.forEach(function(opText, i){
-    var d = document.createElement("div");
-    d.className = "opt" + (cur.ans[cur.idx] === i ? " sel" : "");
-    d.textContent = labels[i] + ". " + fmt(opText);
-    d.onclick = function(){
-      cur.ans[cur.idx] = i;
-      renderQ();
-    };
-    optsDiv.appendChild(d);
+  var q=cur.qs[cur.idx];
+  document.getElementById("qCount").textContent="প্রশ্ন "+(cur.idx+1)+" / "+cur.qs.length;
+  document.getElementById("qText").textContent=fmt(q.q);
+  var opts=document.getElementById("opts"); opts.innerHTML="";
+  var labels=["ক","খ","গ","ঘ"];
+  q.o.forEach(function(op,i){
+    var d=document.createElement("div");
+    d.className="opt"+(cur.ans[cur.idx]===i?" sel":"");
+    d.textContent=labels[i]+". "+fmt(op);
+    d.onclick=function(){ cur.ans[cur.idx]=i; renderQ(); };
+    opts.appendChild(d);
   });
 }
-
-function prevQ(){
-  if(cur.idx > 0){ cur.idx--; renderQ(); }
-}
-function nextQ(){
-  if(cur.idx < cur.qs.length - 1){ cur.idx++; renderQ(); }
-}
+function nextQ(){ if(cur.idx<cur.qs.length-1){ cur.idx++; renderQ(); } }
+function prevQ(){ if(cur.idx>0){ cur.idx--; renderQ(); } }
 
 function submitExam(){
   clearInterval(cur.interval);
-  var correct = 0;
-  var total = cur.qs.length;
-  var revHtml = "<h3>📋 উত্তর পর্যালোচনা</h3>";
-  var labels = ["ক", "খ", "গ", "ঘ"];
-
-  cur.qs.forEach(function(item, idx){
-    var chosen = cur.ans[idx];
-    var isRight = (chosen === item.a);
-    if(isRight) correct++;
-    revHtml += '<div class="card" style="padding:12px;margin:8px 0">' +
-      '<b>' + (idx+1) + '. ' + fmt(item.q) + '</b><br>' +
-      '<span style="color:' + (isRight ? '#4ade80' : '#f87171') + '">' +
-      'আপনার উত্তর: ' + (chosen !== undefined ? labels[chosen] + '. ' + fmt(item.o[chosen]) : 'উত্তর দেননি') +
-      '</span><br>' +
-      '<span style="color:#facc15">সঠিক উত্তর: ' + labels[item.a] + '. ' + fmt(item.o[item.a]) + '</span>' +
-      '</div>';
+  var c=0, w=0, html="";
+  cur.qs.forEach(function(q,i){
+    var u=cur.ans[i], ok=(u===q.a);
+    if(ok) c++; else w++;
+    html+='<div class="card"><b>'+(i+1)+'. '+fmt(q.q)+'</b><br><span style="color:'+(ok?"#22c55e":"#f87171")+'">আপনার উত্তর: '+(u!==undefined?fmt(q.o[u]):"উত্তর দেননি")+'</span><br><span style="color:#4ade80">সঠিক উত্তর: '+fmt(q.o[q.a])+'</span></div>';
   });
-
-  var wrong = total - correct;
-  saveResult({
-    name: cur.name,
-    phone: cur.phone,
-    sub: SUB_NAMES[cur.sub] || cur.sub,
-    chap: cur.chap,
-    score: correct,
-    total: total,
-    date: new Date().toLocaleDateString("bn-BD")
-  });
-
+  var score=c;
+  var res=getResults();
+  res.push({name:cur.name,phone:cur.phone,sub:SUB_NAMES[cur.sub]||cur.sub,chap:cur.chap,score:score,total:cur.qs.length,c:c,w:w,date:new Date().toLocaleDateString("bn-BD")});
+  saveResults(res);
+  document.getElementById("resName").textContent=cur.name;
+  document.getElementById("resSub").textContent=(SUB_NAMES[cur.sub]||cur.sub)+" - "+cur.chap;
+  document.getElementById("resScore").textContent=score+" / "+cur.qs.length;
+  document.getElementById("resCorrect").textContent=c;
+  document.getElementById("resWrong").textContent=w;
+  document.getElementById("review").innerHTML=html;
+  document.getElementById("certArea").innerHTML="";
   showPage("p-result");
-  document.getElementById("resName").textContent = cur.name;
-  document.getElementById("resSub").textContent = (SUB_NAMES[cur.sub] || cur.sub) + " (" + cur.chap + ")";
-  document.getElementById("resScore").textContent = correct + " / " + total;
-  document.getElementById("resCorrect").textContent = correct;
-  document.getElementById("resWrong").textContent = wrong;
-  document.getElementById("review").innerHTML = revHtml;
-  document.getElementById("certArea").innerHTML = "";
 }
 
 function makeCert(){
-  var scoreText = document.getElementById("resScore").textContent;
-  var nameText = document.getElementById("resName").textContent;
-  var subText = document.getElementById("resSub").textContent;
-  document.getElementById("certArea").innerHTML =
-    '<div class="card cert">' +
-    '<h2>🏅 প্রশংসাপত্র</h2>' +
-    '<p>গালিব একাডেমী আয়োজিত অনলাইন পরীক্ষায় অংশগ্রহণের জন্য</p>' +
-    '<h1 style="color:#b45309;margin:10px 0">' + nameText + '</h1>' +
-    '<p><b>বিষয়:</b> ' + subText + '</p>' +
-    '<p><b>প্রাপ্ত নম্বর:</b> ' + scoreText + '</p>' +
-    '<p class="small">পরিচালক: গালিব একাডেমী</p>' +
-    '<button type="button" onclick="window.print()">🖨️ প্রিন্ট / সেভ করুন</button>' +
-    '</div>';
-}
-
-function getResults(){
-  try{ return JSON.parse(localStorage.getItem("galib_results")||"[]"); }catch(e){ return []; }
-}
-function saveResult(r){
-  var arr = getResults();
-  arr.push(r);
-  localStorage.setItem("galib_results", JSON.stringify(arr));
+  document.getElementById("certArea").innerHTML='<div class="cert"><p class="small">✦ গালিব একাডেমী ✦</p><h2>অংশগ্রহণ সনদপত্র</h2><p>এই মর্মে সনদ দেওয়া যাচ্ছে যে</p><h1>'+cur.name+'</h1><p><b>'+(SUB_NAMES[cur.sub]||cur.sub)+' ('+cur.chap+')</b> পরীক্ষায় অংশগ্রহণ করে <b>'+cur.qs.length+'</b> নম্বরের মধ্যে <b>'+(cur.ans?Object.keys(cur.ans).filter(function(k){return cur.ans[k]===cur.qs[k].a;}).length:0)+'</b> নম্বর অর্জন করেছে।</p><p class="small">পরিচালক: গালিব একাডেমী</p></div>';
 }
 
 function renderLeader(){
-  var arr = getResults().slice().sort(function(a,b){
-    var ra = a.total ? (a.score/a.total) : 0;
-    var rb = b.total ? (b.score/b.total) : 0;
-    return rb - ra || b.score - a.score;
-  });
-  var tb = document.getElementById("leaderBody");
-  if(!arr.length){
-    tb.innerHTML = '<tr><td colspan="4">এখনো কোনো রেজাল্ট নেই।</td></tr>';
-    return;
-  }
-  tb.innerHTML = arr.map(function(r, i){
-    return '<tr><td>#' + (i+1) + '</td><td>' + r.name + '</td><td>' + r.sub + '</td><td>' + r.score + '/' + r.total + '</td></tr>';
-  }).join("");
+  var res=getResults().slice().sort(function(a,b){return b.score-a.score;});
+  var tb=document.getElementById("leaderBody");
+  if(!res.length){ tb.innerHTML='<tr><td colspan="4">এখনো কোনো রেজাল্ট নেই</td></tr>'; return; }
+  tb.innerHTML=res.map(function(r,i){return '<tr><td>#'+(i+1)+'</td><td>'+r.name+'</td><td>'+r.sub+'</td><td><b>'+r.score+'</b>/'+r.total+'</td></tr>';}).join("");
 }
-
 function renderLeaderHome(){
-  var arr = getResults().slice().sort(function(a,b){
-    var ra = a.total ? (a.score/a.total) : 0;
-    var rb = b.total ? (b.score/b.total) : 0;
-    return rb - ra || b.score - a.score;
-  }).slice(0, 5);
-  var box = document.getElementById("leaderHome");
-  if(!arr.length){
-    box.innerHTML = '<p class="small">শীঘ্রই শীর্ষ ফলাফল এখানে দেখা যাবে।</p>';
-    return;
-  }
-  box.innerHTML = arr.map(function(r, i){
-    return '<p style="margin:6px 0"><b>#' + (i+1) + ' ' + r.name + '</b> — ' + r.sub + ' (<b>' + r.score + '/' + r.total + '</b>)</p>';
-  }).join("");
+  var res=getResults().slice().sort(function(a,b){return b.score-a.score;}).slice(0,5);
+  var box=document.getElementById("leaderHome");
+  if(!res.length){ box.innerHTML='<p class="small">এখনো কোনো রেজাল্ট নেই</p>'; return; }
+  box.innerHTML=res.map(function(r,i){return '<p>#'+(i+1)+' <b>'+r.name+'</b> ('+r.sub+') - <b>'+r.score+'</b>/'+r.total+'</p>';}).join("");
 }
 
 function adminLogin(){
-  var entered = document.getElementById("adminCodeInput").value.trim();
-  if(entered === ADMIN_CODE){
-    document.getElementById("adminCodeInput").value = "";
-    document.getElementById("adminMsg").textContent = "";
-    showPage("p-admin");
-    renderAdminResults();
-  }else{
-    document.getElementById("adminMsg").style.color = "#f87171";
-    document.getElementById("adminMsg").textContent = "ভুল অ্যাডমিন কোড!";
-  }
+  var v=document.getElementById("adminCodeInput").value.trim();
+  if(v===ADMIN_CODE){ showPage("p-admin"); renderAdminResults(); renderCoupons(); }
+  else document.getElementById("adminMsg").textContent="ভুল অ্যাডমিন কোড";
 }
-
 function renderAdminResults(){
-  var arr = getResults();
-  var box = document.getElementById("adminResults");
-  if(!arr.length){
-    box.innerHTML = '<p class="small">কোনো রেজাল্ট সংরক্ষিত নেই।</p>';
-    return;
-  }
-  box.innerHTML = '<table><thead><tr><th>নাম</th><th>মোবাইল</th><th>বিষয়</th><th>নম্বর</th></tr></thead><tbody>' +
-    arr.map(function(r){
-      return '<tr><td>' + r.name + '</td><td>' + r.phone + '</td><td>' + r.sub + ' (' + r.chap + ')</td><td>' + r.score + '/' + r.total + '</td></tr>';
-    }).join("") + '</tbody></table>';
+  var res=getResults();
+  document.getElementById("adminResults").innerHTML=res.length?res.map(function(r){return '<p><b>'+r.name+'</b> ('+r.phone+') - '+r.sub+' ['+r.chap+'] : <b>'+r.score+'</b>/'+r.total+' ('+r.date+')</p>';}).join(""):'<p class="small">কোনো রেজাল্ট নেই</p>';
 }
-
-function clearAll(){
-  if(confirm("সব রেজাল্ট মুছে ফেলতে চান?")){
-    localStorage.removeItem("galib_results");
-    renderAdminResults();
-    renderLeaderHome();
-  }
-}
-
 function unlockStudent(){
-  var ph = document.getElementById("unlockPhone").value.trim();
-  var sb = document.getElementById("unlockSub").value;
-  var ch = document.getElementById("unlockChap").value.trim();
-  if(!ph || !ch){ alert("মোবাইল ও অধ্যায়ের নাম দিন।"); return; }
-  localStorage.removeItem(lockKey(ph, sb, ch));
-  alert("লক খুলে দেওয়া হয়েছে।");
+  var ph=document.getElementById("unlockPhone").value.trim(), s=document.getElementById("unlockSub").value, ch=document.getElementById("unlockChap").value.trim();
+  var l=getLocks(); delete l[ph+"_"+s+"_"+ch]; saveLocks(l); alert("লক খোলা হয়েছে");
 }
-
 function addQuestion(){
-  var sub = document.getElementById("newQSub").value;
-  var chap = document.getElementById("newQChap").value.trim();
-  var q = document.getElementById("newQQ").value.trim();
-  var o1 = document.getElementById("newQ1").value.trim();
-  var o2 = document.getElementById("newQ2").value.trim();
-  var o3 = document.getElementById("newQ3").value.trim();
-  var o4 = document.getElementById("newQ4").value.trim();
-  var ans = parseInt(document.getElementById("newQAns").value, 10);
-  var msg = document.getElementById("addQMsg");
-
-  if(!chap || !q || !o1 || !o2 || !o3 || !o4){
-    msg.style.color = "#f87171";
-    msg.textContent = "সব ঘর পূরণ করুন।";
-    return;
-  }
-  saveCustomQuestion({ sub: sub, chap: chap, q: q, o: [o1, o2, o3, o4], a: ans });
-  document.getElementById("newQQ").value = "";
-  document.getElementById("newQ1").value = "";
-  document.getElementById("newQ2").value = "";
-  document.getElementById("newQ3").value = "";
-  document.getElementById("newQ4").value = "";
-  msg.style.color = "#4ade80";
-  msg.textContent = "✅ নতুন প্রশ্ন সেভ হয়েছে!";
+  var sub=document.getElementById("newQSub").value, chap=document.getElementById("newQChap").value.trim(), q=document.getElementById("newQQ").value.trim();
+  var o=[document.getElementById("newQ1").value.trim(),document.getElementById("newQ2").value.trim(),document.getElementById("newQ3").value.trim(),document.getElementById("newQ4").value.trim()];
+  var a=parseInt(document.getElementById("newQAns").value,10);
+  if(!chap||!q||o.some(function(x){return !x;})){ document.getElementById("addQMsg").textContent="সব ঘর পূরণ করুন"; return; }
+  var list=getCustomQs(); list.push({sub:sub,chap:chap,q:q,o:o,a:a}); localStorage.setItem("custom_qs",JSON.stringify(list));
+  document.getElementById("addQMsg").textContent="প্রশ্ন সেভ হয়েছে!";
 }
-
+function clearAll(){ if(confirm("সব রেজাল্ট ও লক মুছে ফেলবেন?")){ localStorage.removeItem("results"); localStorage.removeItem("locks"); renderAdminResults(); } }
+function resetMyLock(){
+  var ph=document.getElementById("stuPhone").value.trim(), sub=document.getElementById("subject").value, chap=document.getElementById("chapter").value;
+  if(!ph||!sub||!chap){ alert("আগে মোবাইল, সাবজেক্ট ও অধ্যায় পূরণ করুন।"); return; }
+  var l=getLocks(); delete l[ph+"_"+sub+"_"+chap]; saveLocks(l);
+  document.getElementById("formMsg").style.color="#4ade80";
+  document.getElementById("formMsg").textContent="লক রিসেট হয়েছে! এখন পরীক্ষা শুরু করতে পারেন।";
+}
 renderLeaderHome();
 </script>
 </body>
