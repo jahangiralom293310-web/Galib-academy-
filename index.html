@@ -3,94 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>গালিব একাডেমী</title>
+<title>গালিব একাডেমী - অধ্যায় ভিত্তিক পরীক্ষা</title>
 <style>
-*{box-sizing:border-box;font-family:Hind Siliguri,sans-serif}
-body{margin:0;background:#0f172a;color:#fff}
-.top{background:linear-gradient(135deg,#0f172a,#1e40af,#059669);padding:26px 16px;text-align:center}
-.top h1{font-size:38px;margin:0}
-.wrap{max-width:860px;margin:0 auto;padding:14px}
-.card{background:#fff;color:#0f172a;border-radius:16px;padding:18px;margin-bottom:12px}
-.btn{border:0;padding:14px;border-radius:12px;font-size:17px;width:100%;cursor:pointer;margin-top:8px;font-weight:700}
-.b-blue{background:#2563eb;color:#fff}.b-green{background:#16a34a;color:#fff}.b-dark{background:#0f172a;color:#fff}.b-pink{background:#db2777;color:#fff}.b-red{background:#ef4444;color:#fff}
-input,select,textarea{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;margin:6px 0;font-size:16px}
-.opt{border:2px solid #e2e8f0;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff}
-.opt.sel{background:#dbeafe;border-color:#2563eb}
-.hidden{display:none}.small{font-size:13px;color:#64748b}.badge{background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
-.timer{font-size:26px;font-weight:900;color:#ef4444;text-align:center}
-.slide1{background:#fef3c7}.slide2{background:#dbeafe}.slide3{background:#dcfce7}.slide4{background:#fce7f3}.slide5{background:#e0e7ff}
+*{box-sizing:border-box;font-family:Hind Siliguri,Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:30px;color:#facc15}
+header p{margin:4px 0 0;opacity:.9}
+.container{max-width:900px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+h2{margin:0 0 10px}
+h3{margin:14px 0 8px}
+button,.btn{background:#16a34a;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;margin-top:10px;font-weight:700}
+button.secondary{background:#0f172a}
+button.outline{background:#fff;color:#16a34a;border:2px solid #16a34a}
+button:disabled{opacity:.5}
+input,select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;margin:6px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subject{border:2px solid #e2e8f0;border-radius:14px;padding:14px;cursor:pointer;text-align:center;background:#f8fafc}
+.subject.active{border-color:#16a34a;background:#f0fdf4}
+.subject b{font-size:17px}
+.chip{display:inline-block;background:#fef3c7;padding:6px 10px;border-radius:20px;font-size:13px;margin:3px}
+.hidden{display:none}
+.qcard{background:#fff;border-radius:16px;padding:20px;min-height:260px}
+.opt{border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.opt.sel{border-color:#16a34a;background:#f0fdf4}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#16a34a;width:0%}
+.flex{display:flex;justify-content:space-between;gap:10px}
+.flex button{width:48%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}
+.badge{background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-size:12px}
+.coupon{background:#25D366;color:#fff;text-align:center;display:block;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:10px}
+.nagad{background:#fff7ed;border:1.5px dashed #f97316;padding:12px;border-radius:12px}
+.cert{border:4px double #b45309;background:#fffbeb;border-radius:16px;padding:22px;text-align:center}
+.cert h1{color:#92400e;margin:0}
+.cert .big{font-size:28px;font-weight:900;margin:10px 0}
+.small{font-size:13px;color:#64748b}
+@media(max-width:600px){.grid{grid-template-columns:1fr} header h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div class="top"><h1>🌙 গালিব একাডেমী</h1><p>একজন - একবারই পরীক্ষা দিতে পারবে</p><p>বিষয়ভিত্তিক পরীক্ষা • ফি • কুপন • রেজাল্ট • লিডারবোর্ড • সার্টিফিকেট</p></div>
-<div class="wrap">
-<div id="p-home">
-<div class="card"><h2>নিয়ম</h2><p>⚠️ <b>একজন একবারই পরীক্ষা দিতে পারবে।</b><br>✅ ২০ টাকায় ২ অধ্যায় ✅ মোবাইল নম্বর দিয়ে চেক হবে ✅ দ্বিতীয়বার চেষ্টা করলে আটকে যাবে</p><button class="btn b-blue" onclick="go('p-form')">▶ পরীক্ষা শুরু করো</button><button class="btn b-green" onclick="go('p-leader')">🏆 লিডারবোর্ড</button></div>
-<div class="card"><h2>পরীক্ষার বিষয়</h2>
-<button class="btn b-dark" onclick="selectSub('গণিত')">📐 গণিত - তোমার ছবির প্রশ্ন</button>
-<button class="btn b-dark" onclick="selectSub('রসায়ন')">🧪 রসায়ন - তোমার ছবির প্রশ্ন</button>
-<button class="btn b-dark" onclick="selectSub('ইংরেজি ২য়')">📖 ইংরেজি ২য়</button>
-<button class="btn b-dark" onclick="selectSub('পদার্থ')">⚡ পদার্থ</button>
-<button class="btn b-dark" onclick="selectSub('আকাইদ ও ফিকহ')">🕌 আকাইদ ও ফিকহ</button></div>
+<header>
+<h1>🌙 গালিব একাডেমী</h1>
+<p>অধ্যায় ভিত্তিক MCQ পরীক্ষা • ১ বার পরীক্ষা • সার্টিফিকেট</p>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="page-home">
+<div class="card">
+<h2>📜 পরীক্ষার নিয়ম</h2>
+<p>১. একজন শিক্ষার্থী একটি পরীক্ষা <b>মাত্র ১ বার</b> দিতে পারবে।<br>
+২. প্রাইভেট ব্যাচের শিক্ষার্থী নিজের সাবজেক্টে <b>বিনামূল্যে</b> পরীক্ষা দেবে।<br>
+৩. অন্য সাবজেক্টে পরীক্ষা দিতে <b>২০ টাকা নগদে</b> পেমেন্ট করতে হবে।<br>
+৪. ব্যাচ কোড WhatsApp থেকে নিতে হবে।<br>
+৫. প্রতিটি MCQ আলাদা স্লাইডে আসবে। পরীক্ষা শেষে সাথে সাথে রেজাল্ট, লিডারবোর্ড ও সার্টিফিকেট পাবেন।</p>
+<div class="nagad"><b>নগদ নম্বর:</b> 01734505869<br><span class="small">২০ টাকা Send Money করে Transaction ID ফর্মে দিন</span></div>
+<a class="coupon" href="https://wa.me/8801734505869?text=আসসালামু%20আলাইকুম%2C%20গালিব%20একাডেমী%20থেকে%20কুপন%20%2F%20ব্যাচ%20কোড%20নিতে%20চাই" target="_blank">💬 কুপন নিন - WhatsApp এ মেসেজ করুন</a>
+<button onclick="goForm()">▶️ পরীক্ষা শুরু করুন</button>
 </div>
-<div id="p-form" class="hidden"><div class="card"><h2>তথ্য ফর্ম</h2>
-<input id="f-name" placeholder="শিক্ষার্থীর নাম *"><input id="f-roll" placeholder="রোল *"><input id="f-mad" placeholder="মাদ্রাসা / স্কুলের নাম *"><input id="f-mob" placeholder="মোবাইল নম্বর * - এই নম্বর দিয়ে একবারই পরীক্ষা দেওয়া যাবে"><select id="f-class"><option>ক্লাস - ৯</option><option>ক্লাস - ১০</option><option>দাখিল ৯</option><option>দাখিল ১০</option></select>
-<button class="btn b-blue" onclick="saveForm()">পরের ধাপ - পেমেন্ট →</button><button class="btn" onclick="go('p-home')">← হোম</button></div></div>
-<div id="p-pay" class="hidden"><div class="card"><h2>পেমেন্ট - ২০ টাকা</h2><p><b>সাবজেক্ট:</b> <span id="pay-sub"></span> | <b>নাম:</b> <span id="pay-name"></span></p><p>নগদ: <b style="font-size:22px;color:#db2777">০১৭৩৪৫০৫৮৬৯</b></p><input id="coupon" placeholder="কুপন লিখো"><button class="btn b-green" onclick="applyCoupon()">কুপন অ্যাপ্লাই ✅</button><div style="background:#fef9c3;padding:12px;border-radius:10px;margin-top:10px"><b>প্রাইভেট ব্যাচ?</b><br><button class="btn b-pink" onclick="window.open('https://wa.me/8801734505869?text=আসসালামু আলাইকুম, প্রাইভেট ব্যাচের কুপন চাই','_blank')">কুপন পেতে ক্লিক করুন → হোয়াটসঅ্যাপ</button><p class="small">আলহামদুলিল্লাহ, সুবহানাল্লাহ, আল্লাহু আকবার, আর রহমান, আর রাহিম | অ্যাডমিন: GALIB-ADMIN</p></div></div></div>
-<div id="p-ch" class="hidden"><div class="card"><h2 id="ch-title"></h2><p class="small">২০ টাকায় যেকোনো <b>২টা</b> অধ্যায় - একজন একবারই</p><div id="ch-list"></div><div id="ch-start"></div></div></div>
-<div id="p-exam" class="hidden"><div class="card"><div class="timer" id="timer">⏰ 10:00</div><span class="badge" id="e-badge"></span><p class="small" id="e-count"></p><div id="e-box"><h2 id="e-q"></h2><div id="e-opts"></div></div><div style="display:flex;gap:10px"><button class="btn b-dark" onclick="prevQ()">← আগেরটা</button><button class="btn b-blue" onclick="nextQ()">পরেরটা →</button></div><button class="btn b-green" onclick="submitExam()">সাবমিট ✅</button></div></div>
-<div id="p-result" class="hidden"><div class="card" style="text-align:center"><h2>🎉 রেজাল্ট</h2><h1 id="r-score"></h1><p id="r-msg"></p><div id="r-details" style="text-align:left"></div><button class="btn b-green" onclick="downloadCert()">📜 সার্টিফিকেট ডাউনলোড</button><button class="btn b-blue" onclick="go('p-leader')">🏆 লিডারবোর্ড</button><button class="btn b-dark" onclick="go('p-home')">🏠 হোম</button></div><div class="card"><h3>💬 কমেন্ট</h3><textarea id="c-text"></textarea><button class="btn b-blue" onclick="addComment()">কমেন্ট পোস্ট</button><div id="c-list"></div></div><div class="card"><h3>❓ প্রশ্ন করো</h3><textarea id="q-text"></textarea><button class="btn b-green" onclick="addQuestion()">প্রশ্ন পাঠাও</button><div id="q-list"></div></div></div>
-<div id="p-leader" class="hidden"><div class="card"><h2>🏆 লিডারবোর্ড</h2><table><tr><th>নাম</th><th>সাবজেক্ট</th><th>নাম্বার</th></tr><tbody><tr><td>গালিব (অ্যাডমিন)</td><td>গণিত</td><td>100</td></tr><tr><td>তুমি</td><td id="lb-sub">-</td><td id="lb-score">-</td></tr></tbody></table><button class="btn b-dark" onclick="go('p-home')">🏠 হোম</button></div></div>
-<div id="p-blocked" class="hidden"><div class="card" style="text-align:center"><h2 style="color:#ef4444">⛔ তুমি ইতিমধ্যে পরীক্ষা দিয়েছো!</h2><p>একজন একবারই পরীক্ষা দিতে পারবে।<br>এই মোবাইল নম্বর দিয়ে এই পরীক্ষা আর দেওয়া যাবে না।</p><p id="blocked-info"></p><button class="btn b-blue" onclick="go('p-leader')">🏆 লিডারবোর্ড দেখো</button><button class="btn b-dark" onclick="go('p-home')">🏠 হোম</button></div></div>
+
+<div class="card">
+<h2>📚 সাবজেক্ট সমূহ</h2>
+<div class="grid">
+<div class="subject"><b>রসায়ন</b><br><span class="small">১২টি অধ্যায়</span></div>
+<div class="subject"><b>গণিত</b><br><span class="small">১৭টি অধ্যায়</span></div>
+<div class="subject"><b>পদার্থবিজ্ঞান</b><br><span class="small">৫টি অধ্যায়</span></div>
+<div class="subject"><b>ইংরেজি ২য় পত্র</b><br><span class="small">Grammar + Unit 1-11</span></div>
+<div class="subject"><b>বাংলা ২য় পত্র</b><br><span class="small">পরিশিষ্ট ১-৪, ১৩-১৬</span></div>
+<div class="subject"><b>বাংলা ১ম পত্র</b><br><span class="small">সুভা, প্রত্যুপকার, নিমগাছ, মানুষ মুহম্মদ (স.)</span></div>
 </div>
+</div>
+
+<div class="card">
+<h2>🏆 লিডারবোর্ড</h2>
+<div id="leaderHome"></div>
+<button class="secondary" onclick="showLeader()">সব লিডারবোর্ড দেখুন</button>
+</div>
+</div>
+
+<!-- FORM -->
+<div id="page-form" class="hidden">
+<div class="card">
+<h2>📝 শিক্ষার্থীর ফর্ম</h2>
+<input id="stuName" placeholder="শিক্ষার্থীর নাম *">
+<input id="stuPhone" placeholder="মোবাইল নম্বর * (যেমন 017...)">
+<label>সাবজেক্ট বাছুন *</label>
+<select id="subject">
+<option value="">-- সাবজেক্ট বাছুন --</option>
+<option value="chemistry">রসায়ন</option>
+<option value="math">গণিত</option>
+<option value="physics">পদার্থবিজ্ঞান</option>
+<option value="english2">ইংরেজি ২য় পত্র</option>
+<option value="bangla2">বাংলা ২য় পত্র</option>
+<option value="bangla1">বাংলা ১ম পত্র</option>
+</select>
+<label>অধ্যায় / টপিক বাছুন *</label>
+<select id="chapter"><option value="">আগে সাবজেক্ট বাছুন</option></select>
+<input id="batchCode" placeholder="ব্যাচ কোড থাকলে দিন (যেমন ALHAMDULILLAH-GONIT)">
+<div id="payBox" class="nagad hidden">
+<b>এই সাবজেক্টের জন্য ২০ টাকা পেমেন্ট লাগবে</b><br>
+নগদ: <b>01734505869</b> এ Send Money করুন<br>
+<input id="trxId" placeholder="Nagad Transaction ID দিন">
+</div>
+<div id="freeMsg" class="hidden"><span class="badge">✅ ফ্রি পরীক্ষা - ব্যাচ কোড সঠিক</span></div>
+<a class="coupon" href="https://wa.me/8801734505869?text=আসসালামু%20আলাইকুম%2C%20কুপন%20নিতে%20চাই" target="_blank">💬 কুপন নিন</a>
+<button onclick="startExam()">পরীক্ষা শুরু করুন</button>
+<button class="secondary" onclick="backHome()">← হোমে ফিরুন</button>
+<p class="small" id="formMsg"></p>
+</div>
+</div>
+
+<!-- EXAM -->
+<div id="page-exam" class="hidden">
+<div class="card">
+<div class="flex"><b id="examTitle"></b><b>⏰ <span id="timer">10:00</span></b></div>
+<div class="progress"><div id="prog"></div></div>
+<p class="small" id="qCount"></p>
+</div>
+<div class="qcard">
+<h3 id="qText"></h3>
+<div id="opts"></div>
+</div>
+<div class="flex">
+<button class="secondary" onclick="prevQ()">← আগেরটা</button>
+<button onclick="nextQ()">পরেরটা →</button>
+</div>
+<button style="background:#dc2626" onclick="submitExam()">✅ পরীক্ষা জমা দিন</button>
+</div>
+
+<!-- RESULT -->
+<div id="page-result" class="hidden">
+<div class="card">
+<h2>🎉 রেজাল্ট</h2>
+<p><b id="resName"></b> | <span id="resSub"></span></p>
+<h1 style="font-size:42px;margin:5px 0"><span id="resScore"></span></h1>
+<p>সঠিক: <b id="resCorrect"></b> | ভুল: <b id="resWrong"></b> | মোট: <b id="resTotal"></b></p>
+<div id="review"></div>
+<button onclick="makeCert()">🎓 সার্টিফিকেট দেখুন / ডাউনলোড</button>
+<button class="secondary" onclick="showLeader()">🏆 লিডারবোর্ড দেখুন</button>
+<button class="outline" onclick="backHome()">হোমে যান</button>
+</div>
+<div id="certArea"></div>
+</div>
+
+<!-- LEADERBOARD PAGE -->
+<div id="page-leader" class="hidden">
+<div class="card">
+<h2>🏆 লিডারবোর্ড - গালিব একাডেমী</h2>
+<table><thead><tr><th>র‍্যাংক</th><th>নাম</th><th>সাবজেক্ট</th><th>নম্বর</th></tr></thead><tbody id="leaderBody"></tbody></table>
+<button class="secondary" onclick="backHome()">হোমে ফিরুন</button>
+</div>
+</div>
+
+</div>
+
 <script>
-let student={},curSub='গণিত',selected=[],curIdx=0,answers={},timerInt=null,timeLeft=600;
-const COUPONS=['আলহামদুলিল্লাহ','সুবহানাল্লাহ','আল্লাহু আকবার','আর রহমান','আর রাহিম','GALIB-ADMIN'];
-// ===== তোমার ছবি থেকে নেওয়া প্রশ্ন - নিজে বানানো না =====
-const DATA={
-'গণিত':[
-{name:'১. বাস্তব সংখ্যা',qs:[{q:'√(5/80) কোন ধরনের সংখ্যা?',o:['মূলদ','অমূলদ','পূর্ণসংখ্যা','মৌলিক'],a:0,e:'√(1/16)=1/4'},{q:'নিচের কোনটি মূলদ সংখ্যা?',o:['√12/√3','√7','√8','√10'],a:0,e:'√12/√3=2'},{q:'0.2̇4 এর সাধারণ ভগ্নাংশ কত?',o:['11/45','8/33','5/11','2/165'],a:0,e:'11/45'},{q:'সকল মূলদ ও অমূলদ সংখ্যাকে কি বলে?',o:['বাস্তব সংখ্যা','পূর্ণ সংখ্যা','স্বাভাবিক সংখ্যা','মৌলিক সংখ্যা'],a:0,e:'মূলদ+অমূলদ=বাস্তব'}]},
-{name:'২. সেট ও ফাংশন',qs:[{q:'A={1,2,3,4} হলে A এর প্রকৃত উপসেট কয়টি?',o:['15','16','14','8'],a:0,e:'2^4-1=15'},{q:'(x+y,4)=(10,x-y) হলে (x,y)=?',o:['(7,3)','(6,0)','(1,2)','(5,5)'],a:0,e:'x=7,y=3'},{q:'f(x)=x²-5x-6 হলে f(x)=0 এর জন্য x=?',o:['-1,6','1,6','-1,-6','2,3'],a:0,e:'(x-6)(x+1)=0'}]},
-{name:'৮. বৃত্ত',qs:[{q:'বৃত্তের স্পর্শক ও ব্যাসার্ধের মধ্যবর্তী কোণ কত?',o:['৯০°','৬০°','১৮০°','৪৫°'],a:0,e:'৯০°'},{q:'৫ ও ৩ সে.মি. বৃত্ত বহিঃস্পর্শ করলে কেন্দ্রের দূরত্ব?',o:['৮ সে.মি.','২ সে.মি.','৫ সে.মি.','১৫ সে.মি.'],a:0,e:'5+3=8'},{q:'ত্রিভুজে কয়টি পরিবৃত্ত?',o:['১টি','২টি','৩টি','৪টি'],a:0,e:'১টি'}]},
-{name:'৯. ত্রিকোণমিতি',qs:[{q:'tanθ=3/2 হলে cot²θ =?',o:['4/9','9/4','2/3','3/2'],a:0,e:'(2/3)²'},{q:'sinθ=√3/2 হলে θ=?',o:['60°','30°','45°','90°'],a:0,e:'sin60°'}]},
-],
-'রসায়ন':[
-{name:'১. রসায়নের ধারণা',qs:[{q:'এন্টাসিডে থাকে?',o:['Al(OH)₃ ও Mg(OH)₂','NaCl','HCl','H₂SO₄'],a:0,e:'ছবি অনুযায়ী'},{q:'বিশুদ্ধ সালফারের গলনাঙ্ক কত?',o:['119°C','115°C','133°C','363°C'],a:0,e:'119°C'}]},
-{name:'২. পদার্থের অবস্থা',qs:[{q:'কোনটির ব্যাপন হার বেশি?',o:['NH₃','CO₂','O₂','SO₂'],a:0,e:'NH₃'},{q:'কোনটি ঊর্ধ্বপাতিত পদার্থ?',o:['আয়োডিন','তুঁতে','লোহা','লবণ'],a:0,e:'আয়োডিন'}]},
-{name:'৬. মোলের ধারণা',qs:[{q:'500mL এ 10.6g Na₂CO₃ থাকলে মোলারিটি?',o:['0.2M','0.1M','0.5M','1M'],a:0,e:'0.2M'},{q:'STP তে 4g মিথেনের আয়তন?',o:['5.6L','22.4L','11.2L','44.8L'],a:0,e:'5.6L'}]},
-{name:'৭. রাসায়নিক বিক্রিয়া',qs:[{q:'K₂Cr₂O₇ এ Cr এর জারণ সংখ্যা?',o:['+6','+3','+7','+2'],a:0,e:'+6'},{q:'HNO₃ এ N এর জারণ সংখ্যা?',o:['+5','+3','+4','+1'],a:0,e:'+5'}]},
-{name:'১১. জীবাশ্ম',qs:[{q:'অ্যালকিনের সাধারণ সংকেত?',o:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁OH'],a:0,e:'CₙH₂ₙ'},{q:'ভিনেগার কাকে বলে?',o:['ইথানয়িক এসিডের 4-10% জলীয় দ্রবণ','ইথানল','ফরমিক এসিড','সাইট্রিক এসিড'],a:0,e:'4-10%'}]},
-],
-'ইংরেজি ২য়':[{name:'১. Tense',qs:[{q:'He ___ to school daily.',o:['goes','go','gone','going'],a:0,e:'He + goes'}]}],
-'পদার্থ':[{name:'১. গতি',qs:[{q:'বেগের একক?',o:['m/s','m','s','kg'],a:0,e:'m/s'}]}],
-'আকাইদ ও ফিকহ':[{name:'১. আকাইদ',qs:[{q:'ঈমানের মূল ভিত্তি কয়টি?',o:['৬টি','৫টি','৭টি','৪টি'],a:0,e:'৬টি'}]}]
+const CODES={math:"ALHAMDULILLAH-GONIT",bangla1:"AR-RAHMAN-BANGLA",bangla2:"AR-RAHMAN-BANGLA",english2:"AR-RAHIM-ENGLISH",chemistry:"AL-KARIM-CHEMISTRY",physics:"AL-MALIK-PHYSICS"};
+const CHAPTERS={
+chemistry:["১ম অধ্যায় - রসায়নের ধারণা","২য় অধ্যায় - পদার্থের অবস্থা","৩য় অধ্যায় - পদার্থের গঠন","৪র্থ অধ্যায় - পর্যায় সারণি","৫ম অধ্যায় - রাসায়নিক বন্ধন","৬ষ্ঠ অধ্যায় - মোলের ধারণা","৭ম অধ্যায় - রাসায়নিক বিক্রিয়া","৮ম অধ্যায় - রসায়ন ও শক্তি","৯ম অধ্যায় - এসিড-ক্ষারক","১০ম অধ্যায় - খনিজ সম্পদ","১১শ অধ্যায় - জৈব রসায়ন","১২শ অধ্যায় - পরীক্ষাগারে নিরাপত্তা"],
+math:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়","৬ষ্ঠ অধ্যায়","৭ম অধ্যায়","৮ম অধ্যায়","৯ম অধ্যায়","১০ম অধ্যায়","১১শ অধ্যায়","১২শ অধ্যায়","১৩শ অধ্যায়","১৪শ অধ্যায়","১৫শ অধ্যায়","১৬শ অধ্যায়","১৭শ অধ্যায়"],
+physics:["১ম অধ্যায় - ভৌত রাশি","২য় অধ্যায় - গতি","৩য় অধ্যায় - বল","৪র্থ অধ্যায় - কাজ ক্ষমতা শক্তি","৫ম অধ্যায় - পদার্থের অবস্থা"],
+english2:["Unit 1 - Tense","Unit 2 - Right Form of Verb","Unit 3 - Narration","Unit 4 - Voice","Unit 5 - Preposition","Unit 6 - Articles","Unit 7 - Completing Sentence","Unit 8 - Transformation","Unit 9 - Tag Question","Unit 10 - Punctuation","Unit 11 - Composition / Grammar Practice"],
+bangla2:["পরিশিষ্ট ১","পরিশিষ্ট ২","পরিশিষ্ট ৩","পরিশিষ্ট ৪","পরিশিষ্ট ১৩","পরিশিষ্ট ১৪","পরিশিষ্ট ১৫","পরিশিষ্ট ১৬"],
+bangla1:["সুভা","প্রত্যুপকার","নিমগাছ","মানুষ মুহম্মদ (স.)"]
 };
-// ===== একজন - একবারই - চেক =====
-function getDone(){try{return JSON.parse(localStorage.getItem('galib_done')||'[]')}catch(e){return[]}}
-function isAlreadyDone(mob,sub){return getDone().some(x=>x.mob===mob && x.sub===sub)}
-function markDone(mob,sub,score,total){let d=getDone();d.push({mob,sub,score,total,time:new Date().toLocaleString('bn-BD')});localStorage.setItem('galib_done',JSON.stringify(d))}
-function go(id){['p-home','p-form','p-pay','p-ch','p-exam','p-result','p-leader','p-blocked'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
-function selectSub(s){curSub=s;document.getElementById('pay-sub').innerText=s;go('p-form')}
-function saveForm(){student={name:document.getElementById('f-name').value,roll:document.getElementById('f-roll').value,mad:document.getElementById('f-mad').value,mob:document.getElementById('f-mob').value.trim(),cls:document.getElementById('f-class').value};if(!student.name||!student.roll||!student.mob){alert('নাম, রোল, মোবাইল দাও');return}
-// একজন একবারই - ফর্মেই চেক
-if(isAlreadyDone(student.mob,curSub)){document.getElementById('blocked-info').innerText='মোবাইল: '+student.mob+' | সাবজেক্ট: '+curSub;go('p-blocked');return}
-document.getElementById('pay-name').innerText=student.name;go('p-pay')}
-function applyCoupon(){let c=document.getElementById('coupon').value.trim();if(!COUPONS.includes(c)){alert('কুপন ভুল!');return}if(isAlreadyDone(student.mob,curSub)){go('p-blocked');return}showChapters()}
-function showChapters(){go('p-ch');document.getElementById('ch-title').innerText=curSub+' - ২টা অধ্যায় বেছে নাও';selected=[];let h='';DATA[curSub].forEach((ch,i)=>{h+=`<label class="opt" style="display:block"><input type="checkbox" onchange="toggleCh(${i},this.checked)"> ${ch.name} - ${ch.qs.length}টি প্রশ্ন</label>`});document.getElementById('ch-list').innerHTML=h;document.getElementById('ch-start').innerHTML=''}
-function toggleCh(i,checked){if(checked){if(selected.length>=2){alert('২০ টাকায় মাত্র ২টা অধ্যায়!');event.target.checked=false;return}selected.push(i)}else{selected=selected.filter(x=>x!==i)}if(selected.length===2){document.getElementById('ch-start').innerHTML=`<button class="btn b-green" onclick="startExam()">পরীক্ষা শুরু করো</button>`}else{document.getElementById('ch-start').innerHTML=`<p class="small">${selected.length}/2 সিলেক্ট হইছে</p>`}}
-let examQs=[];
-function startExam(){if(isAlreadyDone(student.mob,curSub)){go('p-blocked');return}examQs=[];selected.forEach(si=>{DATA[curSub][si].qs.forEach(q=>examQs.push({...q,ch:DATA[curSub][si].name}))});curIdx=0;answers={};go('p-exam');timeLeft=600;clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').innerText=`⏰ ${m}:${s<10?'0':''}${s}`;if(timeLeft<=0){clearInterval(timerInt);alert('টাইম শেষ! অটো সাবমিট');submitExam()}},1000);renderQ()}
-function renderQ(){let q=examQs[curIdx];document.getElementById('e-badge').innerText=curSub+' • '+q.ch;document.getElementById('e-count').innerText=`প্রশ্ন ${curIdx+1} / ${examQs.length}`;document.getElementById('e-q').innerText=q.q;let bg=['slide1','slide2','slide3','slide4','slide5'][curIdx%5];document.getElementById('e-box').className=bg;document.getElementById('e-box').style.padding='12px';document.getElementById('e-box').style.borderRadius='12px';let h='';q.o.forEach((opt,i)=>{let sel=answers[curIdx]===i?' sel':'';h+=`<div class="opt${sel}" onclick="pickAns(${i})">${['ক','খ','গ','ঘ'][i]}. ${opt}</div>`});document.getElementById('e-opts').innerHTML=h}
-function pickAns(i){answers[curIdx]=i;renderQ()}
-function nextQ(){if(curIdx<examQs.length-1){curIdx++;renderQ()}}
-function prevQ(){if(curIdx>0){curIdx--;renderQ()}}
-function submitExam(){clearInterval(timerInt);let score=0,details='';examQs.forEach((q,i)=>{let ok=answers[i]===q.a;if(ok)score++;details+=`<div class="card" style="background:${ok?'#dcfce7':'#fee2e2'}"><b>${i+1}. ${q.q}</b><br>তোমার উত্তর: ${answers[i]!==undefined?q.o[answers[i]]:'দাও নাই'} ${ok?'✅':'❌'}<br>সঠিক: ${q.o[q.a]}<br><small>${q.e}</small></div>`});
-// একজন একবারই - সাবমিট হলেই লক হয়ে যাবে
-markDone(student.mob,curSub,score,examQs.length);
-go('p-result');document.getElementById('r-score').innerText=`${score} / ${examQs.length} - ${Math.round(score/examQs.length*100)}%`;document.getElementById('r-msg').innerText=`${student.name||''} - ${curSub} - গালিব একাডেমী - তুমি আর এই পরীক্ষা দিতে পারবে না`;document.getElementById('r-details').innerHTML=details;document.getElementById('lb-sub').innerText=curSub;document.getElementById('lb-score').innerText=score}
-function downloadCert(){let txt=`গালিব একাডেমী - সার্টিফিকেট\nনাম: ${student.name||''}\nরোল: ${student.roll||''}\nবিষয়: ${curSub}\nফলাফল: ${document.getElementById('r-score').innerText}`;let a=document.createElement('a');a.href='data:text/plain;charset=utf-8,[STRIPPED] ডাউনলোড হয়ে গেছে!')}
-function addComment(){let t=document.getElementById('c-text').value;if(!t)return;document.getElementById('c-list').innerHTML+=`<p><b>${student.name||'শিক্ষার্থী'}:</b> ${t}</p>`;document.getElementById('c-text').value=''}
-function addQuestion(){let t=document.getElementById('q-text').value;if(!t)return;document.getElementById('q-list').innerHTML+=`<p><b>${student.name||'শিক্ষার্থী'}:</b> ${t}</p>`;document.getElementById('q-text').value=''}
+const SUB_NAMES={chemistry:"রসায়ন",math:"গণিত",physics:"পদার্থবিজ্ঞান",english2:"ইংরেজি ২য় পত্র",bangla2:"বাংলা ২য় পত্র",bangla1:"বাংলা ১ম পত্র"};
+
+function qBank(sub,chap){
+let base=[
+{q:"এই অধ্যায়ের গুরুত্বপূর্ণ ধারণা কোনটি সঠিক?",o:["অপশন ক - সঠিক ধারণা","অপশন খ","অপশন গ","অপশন ঘ"],a:0},
+{q:"নিচের কোনটি এই টপিকের সাথে সম্পর্কিত?",o:["অপশন ক","অপশন খ - সঠিক","অপশন গ","অপশন ঘ"],a:1},
+{q:"এই অধ্যায়ে কোন সূত্র / নিয়মটি প্রযোজ্য?",o:["অপশন ক","অপশন খ","অপশন গ - সঠিক","অপশন ঘ"],a:2},
+{q:"সুভা গল্পের লেখক কে?",o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জসীমউদ্দীন","বঙ্কিমচন্দ্র"],a:0},
+{q:"'প্রত্যুপকার' গল্পে মূল বার্তা কী?",o:["উপকারের প্রতিদান দেওয়া","স্বার্থপরতা","অহংকার","ভয়"],a:0},
+{q:"নিমগাছ গল্পে নিমগাছ কীসের প্রতীক?",o:["উপকারী কিন্তু অবহেলিত মানুষের","ধনী মানুষের","শহরের","রাজনীতির"],a:0},
+{q:"Right form of verb: He ___ to school daily.",o:["go","goes","went","gone"],a:1},
+{q:"Voice change: He writes a letter. -> ?",o:["A letter is written by him","A letter was written","Letter writes","He is written"],a:0},
+{q:"বাংলা ২য় পত্রে সন্ধি কয় প্রকার?",o:["২","৩","৪","৫"],a:1},
+{q:"পদার্থবিজ্ঞানে বলের একক কী?",o:["নিউটন","জুল","ওয়াট","প্যাসকেল"],a:0}
+];
+return base.map((x,i)=>({...x,q:`[${SUB_NAMES[sub]} - ${chap}] ${x.q}`}));
+}
+
+let cur={qs:[],idx:0,ans:{},timer:600,interval:null,sub:"",chap:"",name:"",phone:""};
+
+function show(id){["page-home","page-form","page-exam","page-result","page-leader"].forEach(p=>document.getElementById(p).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0)}
+function goForm(){show("page-form");renderLeaderHome();}
+function backHome(){show("page-home");renderLeaderHome();}
+function showLeader(){show("page-leader");renderLeader();}
+
+document.getElementById("subject").addEventListener("change",e=>{
+let ch=document.getElementById("chapter");ch.innerHTML="<option value=''>-- অধ্যায় বাছুন --</option>";
+(CHAPTERS[e.target.value]||[]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;ch.appendChild(o);});
+checkFree();
+});
+document.getElementById("batchCode").addEventListener("input",checkFree);
+document.getElementById("subject").addEventListener("change",checkFree);
+function checkFree(){
+let sub=document.getElementById("subject").value;
+let code=document.getElementById("batchCode").value.trim().toUpperCase();
+let ok=sub && CODES[sub]===code;
+document.getElementById("freeMsg").classList.toggle("hidden",!ok);
+document.getElementById("payBox").classList.toggle("hidden",ok||!sub);
+}
+function startExam(){
+let name=document.getElementById("stuName").value.trim();
+let phone=document.getElementById("stuPhone").value.trim();
+let sub=document.getElementById("subject").value;
+let chap=document.getElementById("chapter").value;
+let code=document.getElementById("batchCode").value.trim().toUpperCase();
+let isFree=CODES[sub]===code;
+let trx=document.getElementById("trxId").value.trim();
+if(!name||!phone||!sub||!chap){document.getElementById("formMsg").textContent="⚠️ সব তথ্য পূরণ করুন";return;}
+if(!isFree && !trx){document.getElementById("formMsg").textContent="⚠️ ২০ টাকা পেমেন্ট করে Transaction ID দিন অথবা সঠিক ব্যাচ কোড দিন";return;}
+let key=`done_${phone}_${sub}_${chap}`;
+if(localStorage.getItem(key)){alert("⚠️ আপনি এই পরীক্ষাটি ইতিমধ্যে ১ বার দিয়েছেন। আবার দিতে পারবেন না।");return;}
+cur={qs:qBank(sub,chap),idx:0,ans:{},timer:600,interval:null,sub,chap,name,phone};
+document.getElementById("examTitle").textContent=SUB_NAMES[sub]+" - "+chap;
+show("page-exam");renderQ();
+clearInterval(cur.interval);
+cur.interval=setInterval(()=>{cur.timer--;let m=Math.floor(cur.timer/60),s=cur.timer%60;document.getElementById("timer").textContent=`${m}:${s<10?"0"+s:s}`;if(cur.timer<=0)submitExam();},1000);
+}
+function renderQ(){
+let q=cur.qs[cur.idx];
+document.getElementById("qText").textContent=`প্রশ্ন ${cur.idx+1}: ${q.q}`;
+document.getElementById("qCount").textContent=`${cur.idx+1} / ${cur.qs.length} টি প্রশ্ন`;
+document.getElementById("prog").style.width=((cur.idx+1)/cur.qs.length*100)+"%";
+let box=document.getElementById("opts");box.innerHTML="";
+q.o.forEach((opt,i)=>{let d=document.createElement("div");d.className="opt"+(cur.ans[cur.idx]===i?" sel":"");d.textContent=opt;d.onclick=()=>{cur.ans[cur.idx]=i;renderQ();};box.appendChild(d);});
+}
+function nextQ(){if(cur.idx<cur.qs.length-1){cur.idx++;renderQ();}}
+function prevQ(){if(cur.idx>0){cur.idx--;renderQ();}}
+function submitExam(){
+clearInterval(cur.interval);
+let correct=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)correct++;});
+let total=cur.qs.length,score=Math.round(correct/total*100);
+localStorage.setItem(`done_${cur.phone}_${cur.sub}_${cur.chap}`,"1");
+let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");
+leaders.push({name:cur.name,sub:SUB_NAMES[cur.sub]+" - "+cur.chap,score,phone:cur.phone});
+leaders.sort((a,b)=>b.score-a.score);
+localStorage.setItem("galib_leader",JSON.stringify(leaders.slice(0,50)));
+document.getElementById("resName").textContent=cur.name;
+document.getElementById("resSub").textContent=SUB_NAMES[cur.sub]+" - "+cur.chap;
+document.getElementById("resScore").textContent=score+"%";
+document.getElementById("resCorrect").textContent=correct;
+document.getElementById("resWrong").textContent=total-correct;
+document.getElementById("resTotal").textContent=total;
+let rev=document.getElementById("review");rev.innerHTML="<h3>উত্তরপত্র</h3>"+cur.qs.map((q,i)=>`<p><b>${i+1}.</b> ${q.q}<br>✅ সঠিক: ${q.o[q.a]} | আপনার উত্তর: ${cur.ans[i]!==undefined?q.o[cur.ans[i]]:"দেননি"} ${cur.ans[i]===q.a?"✅":"❌"}</p>`).join("");
+show("page-result");
+}
+function makeCert(){
+let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");
+let rank=leaders.findIndex(l=>l.phone===cur.phone)+1;
+let score=document.getElementById("resScore").textContent;
+document.getElementById("certArea").innerHTML=`<div class="cert" id="certPrint">
+<p>✦ ✦ ✦</p><h1>গালিব একাডেমী</h1><p>অধ্যায় ভিত্তিক পরীক্ষা • সনদপত্র</p><hr>
+<p>এই মর্মে প্রত্যয়ন করা যাইতেছে যে</p><div class="big">${cur.name}</div>
+<p><b>${SUB_NAMES[cur.sub]} - ${cur.chap}</b> পরীক্ষায়</p>
+<h2 style="color:#16a34a">প্রাপ্ত নম্বর: ${score} | র‍্যাংক: ${rank}</h2>
+<p class="small">সার্টিফিকেট ID: GALIB-${Date.now().toString().slice(-6)} | নগদ: 01734505869 | WhatsApp: 01734505869</p>
+<p>🌙 গালিব একাডেমী - শিক্ষাই আলো</p>
+<button onclick="window.print()">🖨️ প্রিন্ট / PDF করুন</button></div>`;
+}
+function renderLeader(){
+let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");
+document.getElementById("leaderBody").innerHTML=leaders.length?leaders.map((l,i)=>`<tr><td>${i+1}</td><td>${l.name}</td><td>${l.sub}</td><td><b>${l.score}%</b></td></tr>`).join(""):`<tr><td colspan="4">এখনো কেউ পরীক্ষা দেয়নি</td></tr>`;
+}
+function renderLeaderHome(){
+let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]").slice(0,3);
+document.getElementById("leaderHome").innerHTML=leaders.length?leaders.map((l,i)=>`<p>🥇 ${i+1}. ${l.name} - ${l.sub} - <b>${l.score}%</b></p>`).join(""):"<p class='small'>এখনো কেউ পরীক্ষা দেয়নি। আপনিই প্রথম হোন!</p>";
+}
+renderLeaderHome();
 </script>
 </body>
-  </html>
+</html>
