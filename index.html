@@ -1,42 +1,60 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>গালিব একাডেমী</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গালিব একাডেমী - World Class Exam Platform</title>
 <style>
 *{box-sizing:border-box;font-family:Hind Siliguri,Arial,sans-serif}
-body{margin:0;color:#fff;background:#070510;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 10% 10%,#7c3aed55,transparent),radial-gradient(700px 500px at 90% 20%,#06b6d455,transparent),linear-gradient(160deg,#0f0a2e,#070510 60%,#1e0a3a)}
-.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7;animation:float 8s ease-in-out infinite}.blob1{width:280px;height:280px;background:#7c3aed;top:5%;left:-40px}.blob2{width:220px;height:220px;background:#06b6d4;top:30%;right:-30px}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+body{margin:0;color:#fff;background:#070510;overflow-x:hidden;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 10% 10%,#7c3aed55,transparent),radial-gradient(700px 500px at 90% 20%,#06b6d455,transparent),radial-gradient(600px 500px at 50% 90%,#f59e0b33,transparent),linear-gradient(160deg,#0f0a2e,#070510 60%,#1e0a3a)}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7;animation:float 8s ease-in-out infinite}
+.blob1{width:280px;height:280px;background:#7c3aed;top:5%;left:-40px}
+.blob2{width:220px;height:220px;background:#06b6d4;top:30%;right:-30px;animation-delay:1.5s}
+.blob3{width:200px;height:200px;background:#f59e0b;bottom:5%;left:35%;animation-delay:3s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
+.cube{position:absolute;width:70px;height:70px;background:linear-gradient(135deg,#facc15,#f97316);border-radius:16px;animation:spin 10s linear infinite;opacity:.9;box-shadow:0 20px 40px rgba(249,115,22,.4)}
+.cube2{right:8%;top:18%;width:50px;height:50px;background:linear-gradient(135deg,#22c55e,#06b6d4);animation-duration:14s}
+@keyframes spin{0%{transform:rotate(0deg)}50%{transform:rotate(180deg) translateY(-20px)}100%{transform:rotate(360deg)}}
 header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.15);padding:14px;text-align:center}
-header h1{margin:0;font-size:32px;background:linear-gradient(90deg,#facc15,#f97316,#22c55e,#06b6d4,#facc15);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+header h1{margin:0;font-size:34px;background:linear-gradient(90deg,#facc15,#f97316,#22c55e,#06b6d4,#facc15);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
+header p{margin:4px 0 0;opacity:.85}
 .topbar{display:flex;justify-content:space-between;max-width:920px;margin:auto;font-size:13px}.topbar a{cursor:pointer;color:#facc15}
 .container{max-width:920px;margin:auto;padding:14px}
-.card{background:rgba(255,255,255,.09);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-button{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:0;padding:14px;border-radius:14px;width:100%;margin-top:10px;font-weight:800;font-size:16px;cursor:pointer}
+.card{background:rgba(255,255,255,.09);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:.4s;animation:fadeUp .6s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(124,58,237,.35);border-color:#facc15}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h2{margin:0 0 10px}h3{margin:12px 0 8px}
+button{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:0;padding:14px;border-radius:14px;width:100%;margin-top:10px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 25px rgba(34,197,94,.35);transition:.3s}
+button:hover{transform:scale(1.02)}
 button.sec{background:linear-gradient(90deg,#1e293b,#334155)}button.red{background:linear-gradient(90deg,#dc2626,#ef4444)}button.out{background:transparent;border:2px solid #22c55e;color:#fff}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;margin:6px 0;background:rgba(0,0,0,.35);color:#fff;font-size:15px}option{color:#000}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;margin:6px 0;background:rgba(0,0,0,.35);color:#fff;font-size:15px}
+input::placeholder,textarea::placeholder{color:#cbd5e1}option{color:#000}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none}
-.opt{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:13px;margin:9px 0;cursor:pointer;background:rgba(255,255,255,.07)}.opt.sel{border-color:#22c55e;background:rgba(34,197,94,.25)}
-.coupon{background:linear-gradient(90deg,#25D366,#16a34a);color:#fff;display:block;text-align:center;text-decoration:none;padding:14px;border-radius:14px;font-weight:800;margin-top:10px}
+.opt{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:13px;margin:9px 0;cursor:pointer;background:rgba(255,255,255,.07);transition:.25s}
+.opt:hover{transform:translateX(6px);border-color:#facc15}.opt.sel{border-color:#22c55e;background:rgba(34,197,94,.25);transform:scale(1.02)}
+.coupon{background:linear-gradient(90deg,#25D366,#16a34a);color:#fff;display:block;text-align:center;text-decoration:none;padding:14px;border-radius:14px;font-weight:800;margin-top:10px;box-shadow:0 10px 25px rgba(37,211,102,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .nagad{background:rgba(249,115,22,.15);border:1.5px dashed #f97316;padding:12px;border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid rgba(255,255,255,.15);padding:9px;text-align:left}
-.cert{border:3px solid #facc15;background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#000;border-radius:20px;padding:24px;text-align:center}
+.cert{border:3px solid #facc15;background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#000;border-radius:20px;padding:24px;text-align:center;box-shadow:0 0 0 6px #92400e,0 30px 60px rgba(250,204,21,.4)}
 .small{font-size:13px;opacity:.8}.flex{display:flex;gap:10px}.flex button{width:50%}
+.badge3d{display:inline-block;background:linear-gradient(135deg,#facc15,#f97316);color:#000;padding:6px 12px;border-radius:20px;font-weight:800;box-shadow:0 8px 20px rgba(250,204,21,.4)}
 .qslide{animation:slideIn .45s ease}@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
-.progress{height:10px;background:rgba(255,255,255,.2);border-radius:20px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#facc15,#22c55e)}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.progress{height:10px;background:rgba(255,255,255,.2);border-radius:20px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#facc15,#22c55e);transition:.4s}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="blob blob1"></div><div class="blob blob2"></div></div>
-<header><div class="topbar"><span>🌙 গালিব একাডেমী</span><a onclick="showAdmin()">অ্যাডমিন লগইন</a></div><h1>✦ গালিব একাডেমী ✦</h1><p>3D • Premium Exam Platform • ১ বার পরীক্ষা • সার্টিফিকেট</p></header>
+<div class="bg"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div><div class="cube"></div><div class="cube cube2"></div></div>
+
+<header><div class="topbar"><span>🌙 গালিব একাডেমী • World Class</span><a onclick="showAdmin()">অ্যাডমিন লগইন</a></div><h1>✦ গালিব একাডেমী ✦</h1><p>3D • Animated • Premium Exam Platform • ১ বার পরীক্ষা • সার্টিফিকেট</p></header>
 <div class="container">
 
+<!-- HOME -->
 <div id="p-home">
-<div class="card"><h2>📜 পরীক্ষার নিয়ম</h2><p>১. একজন শিক্ষার্থী একটি পরীক্ষা <b>মাত্র ১ বার</b> দিতে পারবে।<br>২. প্রাইভেট ব্যাচের শিক্ষার্থী নিজের সাবজেক্টে <b>বিনামূল্যে</b> পরীক্ষা দেবে। কোড WhatsApp থেকে নিতে হবে।<br>৩. অন্য সাবজেক্টে <b>২০ টাকা নগদে</b> পেমেন্ট। নগদ: <b>01734505869</b><br>৪. প্রতিটি MCQ আলাদা স্লাইডে আসবে।</p>
+<div class="card"><span class="badge3d">🔥 LIVE EXAM</span><h2>📜 পরীক্ষার নিয়ম</h2><p>১. একজন শিক্ষার্থী একটি পরীক্ষা <b>মাত্র ১ বার</b> দিতে পারবে।<br>২. প্রাইভেট ব্যাচের শিক্ষার্থী নিজের সাবজেক্টে <b>বিনামূল্যে</b> পরীক্ষা দেবে। কোড WhatsApp থেকে নিতে হবে।<br>৩. অন্য সাবজেক্টে <b>২০ টাকা নগদে</b> পেমেন্ট। নগদ: <b>01734505869</b><br>৪. প্রতিটি MCQ আলাদা 3D স্লাইডে আসবে।</p>
 <div class="nagad"><b>নগদ:</b> 01734505869 | <b>WhatsApp:</b> 01734505869</div>
 <a class="coupon" href="https://wa.me/8801734505869?text=আসসালামু%20আলাইকুম%2C%20কুপন%20নিতে%20চাই" target="_blank">💬 কুপন নিন - WhatsApp</a>
 <button onclick="go('p-form')">🚀 পরীক্ষা শুরু করুন</button></div>
@@ -51,9 +69,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 <div class="card"><h2>🏆 লিডারবোর্ড</h2><div id="leaderHome"></div><button class="sec" onclick="go('p-leader');renderLeader()">সব দেখুন</button></div>
 </div>
 
+<!-- FORM -->
 <div id="p-form" class="hidden"><div class="card"><h2>📝 শিক্ষার্থীর ফর্ম</h2>
 <input id="stuName" placeholder="নাম *">
-<input id="stuPhone" placeholder="মোবাইল *">
+<input id="stuPhone" placeholder="মোবাইল * যেমন 017...">
 <label style="font-size:13px">সাবজেক্ট বাছুন *</label>
 <select id="subject" onchange="onSubjectChange()">
 <option value="">-- সাবজেক্ট বাছুন --</option>
@@ -66,39 +85,42 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 </select>
 <label style="font-size:13px">অধ্যায় / টপিক বাছুন *</label>
 <select id="chapter"><option value="">আগে সাবজেক্ট বাছুন</option></select>
-<!-- কোডের উদাহরণ আর দেখানো হবে না, শুধু খালি বক্স -->
 <input id="batchCode" placeholder="ব্যাচ কোড দিন (WhatsApp থেকে নেওয়া কোড)">
 <div id="payBox" class="nagad"><b>২০ টাকা পেমেন্ট:</b> নগদ 01734505869 এ Send Money করে Transaction ID দিন<input id="trxId" placeholder="Transaction ID দিন"></div>
-<div id="freeMsg" class="hidden" style="color:#22c55e;font-weight:800">✅ ফ্রি পরীক্ষা - কোড সঠিক!</div>
-<div id="wrongCodeMsg" class="hidden" style="color:#f87171;font-weight:700">❌ ভুল কোড - সঠিক কোড WhatsApp থেকে নিন</div>
+<div id="freeMsg" class="hidden" style="color:#22c55e;font-weight:800;margin-top:8px">✅ ফ্রি পরীক্ষা - কোড সঠিক!</div>
+<div id="wrongCodeMsg" class="hidden" style="color:#f87171;font-weight:700;margin-top:8px">❌ ভুল কোড - সঠিক কোড WhatsApp থেকে নিন</div>
 <a class="coupon" href="https://wa.me/8801734505869?text=কুপন%20নিতে%20চাই" target="_blank">💬 কুপন নিন</a>
 <p id="formMsg" style="color:#f87171;font-weight:700"></p>
 <button onclick="startExam()">🚀 পরীক্ষা শুরু করুন</button>
 <button class="sec" onclick="go('p-home')">← হোমে ফিরুন</button>
 </div></div>
 
+<!-- EXAM -->
 <div id="p-exam" class="hidden"><div class="card"><b id="examTitle"></b> | ⏰ <span id="timer">10:00</span><div class="progress"><div id="prog"></div></div><p id="qCount" class="small"></p></div>
 <div class="card qslide" id="qCard"><h3 id="qText"></h3><div id="opts"></div></div>
 <div class="flex"><button class="sec" onclick="prevQ()">← আগেরটা</button><button onclick="nextQ()">পরেরটা →</button></div><button class="red" onclick="submitExam()">✅ জমা দিন</button></div>
 
+<!-- RESULT -->
 <div id="p-result" class="hidden"><div class="card"><h2>🎉 রেজাল্ট</h2><p><b id="resName"></b> | <span id="resSub"></span></p><h1 id="resScore" style="font-size:44px"></h1><p>সঠিক: <b id="resCorrect"></b> | ভুল: <b id="resWrong"></b></p><div id="review"></div>
-<button onclick="makeCert()">🎓 সার্টিফিকেট</button><button class="sec" onclick="go('p-leader');renderLeader()">🏆 লিডারবোর্ড</button><button class="out" onclick="go('p-home')">হোম</button></div><div id="certArea"></div></div>
+<button onclick="makeCert()">🎓 সার্টিফিকেট দেখুন</button><button class="sec" onclick="go('p-leader');renderLeader()">🏆 লিডারবোর্ড</button><button class="out" onclick="go('p-home')">হোম</button></div><div id="certArea"></div></div>
 
+<!-- LEADER -->
 <div id="p-leader" class="hidden"><div class="card"><h2>🏆 লিডারবোর্ড</h2><table><thead><tr><th>র‍্যাংক</th><th>নাম</th><th>সাবজেক্ট</th><th>নম্বর</th></tr></thead><tbody id="leaderBody"></tbody></table><button class="sec" onclick="go('p-home')">হোম</button></div></div>
 
+<!-- ADMIN LOGIN -->
 <div id="p-admin-login" class="hidden"><div class="card"><h2>🔐 অ্যাডমিন লগইন</h2><input id="adminCodeInput" placeholder="অ্যাডমিন কোড দিন" type="password"><button onclick="adminLogin()">লগইন</button><button class="sec" onclick="go('p-home')">হোম</button><p id="adminMsg" class="small"></p></div></div>
 
+<!-- ADMIN -->
 <div id="p-admin" class="hidden">
-<div class="card"><h2>👨‍🏫 অ্যাডমিন প্যানেল</h2><p class="small">শুধু আপনি দেখতে পারছেন</p><button onclick="go('p-home')">লগআউট</button></div>
-<div class="card"><h3>📊 সব রেজাল্ট</h3><div id="adminResults"></div><button class="red" onclick="clearAll()">সব ডিলিট</button></div>
-<div class="card"><h3>🔓 লক খুলুন</h3><input id="unlockPhone" placeholder="মোবাইল"><select id="unlockSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="unlockChap" placeholder="অধ্যায়ের নাম"><button onclick="unlockStudent()">লক খুলুন</button></div>
-<div class="card"><h3>➕ নতুন প্রশ্ন</h3><select id="newQSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="newQChap" placeholder="অধ্যায়"><textarea id="newQQ" placeholder="প্রশ্ন"></textarea><input id="newQ1" placeholder="অপশন ক"><input id="newQ2" placeholder="অপশন খ"><input id="newQ3" placeholder="অপশন গ"><input id="newQ4" placeholder="অপশন ঘ"><select id="newQAns"><option value="0">সঠিক: ক</option><option value="1">সঠিক: খ</option><option value="2">সঠিক: গ</option><option value="3">সঠিক: ঘ</option></select><button onclick="addQuestion()">সেভ করুন</button><p id="addQMsg" class="small"></p></div>
-<div class="card"><h3>🎟️ ব্যাচ কোড (শুধু অ্যাডমিন দেখবে)</h3><p>এই কোডগুলো কাউকে পাবলিকভাবে দেখাবেন না, শুধু WhatsApp এ শিক্ষার্থীকে দিবেন।</p><button class="sec" onclick="document.getElementById('secretCodes').classList.toggle('hidden')">কোড দেখুন / লুকান</button><div id="secretCodes" class="hidden"><p>গণিত কোড: আপনার WhatsApp এ দেওয়া কোড<br>বাংলা কোড: আপনার WhatsApp এ দেওয়া কোড<br>ইংরেজি / রসায়ন / পদার্থ কোড: আপনার WhatsApp এ দেওয়া কোড</p><p class="small">নিরাপত্তার জন্য কোডগুলো এখানে লেখা থাকবে না। আপনি নিজে মনে রাখবেন।</p></div></div>
+<div class="card"><h2>👨‍🏫 অ্যাডমিন প্যানেল - গালিব একাডেমী</h2><p class="small">শুধু আপনি দেখতে পারছেন</p><button onclick="go('p-home')">লগআউট</button></div>
+<div class="card"><h3>📊 সব রেজাল্ট</h3><div id="adminResults"></div><button class="red" onclick="clearAll()">সব রেজাল্ট ডিলিট</button></div>
+<div class="card"><h3>🔓 ১ বার পরীক্ষার লক খুলুন</h3><input id="unlockPhone" placeholder="মোবাইল নম্বর"><select id="unlockSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="unlockChap" placeholder="অধ্যায়ের নাম হুবহু লিখুন"><button onclick="unlockStudent()">🔓 লক খুলুন</button></div>
+<div class="card"><h3>➕ নতুন প্রশ্ন অ্যাড করুন</h3><select id="newQSub"><option value="chemistry">রসায়ন</option><option value="math">গণিত</option><option value="physics">পদার্থবিজ্ঞান</option><option value="english2">ইংরেজি ২য়</option><option value="bangla2">বাংলা ২য়</option><option value="bangla1">বাংলা ১ম</option></select><input id="newQChap" placeholder="অধ্যায় / টপিকের নাম"><textarea id="newQQ" placeholder="প্রশ্ন লিখুন"></textarea><input id="newQ1" placeholder="অপশন ক"><input id="newQ2" placeholder="অপশন খ"><input id="newQ3" placeholder="অপশন গ"><input id="newQ4" placeholder="অপশন ঘ"><select id="newQAns"><option value="0">সঠিক উত্তর: ক</option><option value="1">সঠিক উত্তর: খ</option><option value="2">সঠিক উত্তর: গ</option><option value="3">সঠিক উত্তর: ঘ</option></select><button onclick="addQuestion()">প্রশ্ন সেভ করুন</button><p id="addQMsg" class="small"></p></div>
+<div class="card"><h3>🎟️ ব্যাচ কোড - শুধু অ্যাডমিন</h3><p class="small">কোডগুলো পাবলিক পেজে দেখা যায় না। শুধু আপনি মনে রাখবেন আর WhatsApp এ শিক্ষার্থীকে দিবেন।</p></div>
 </div>
 
 </div>
 <script>
-// কোডগুলো এখন আর HTML এ কোথাও দেখা যাবে না, শুধু এই JS এ চেক হবে
 const ADMIN_CODE="GALIB-ADMIN-2026";
 const CODES={math:"ALHAMDULILLAH-GONIT",bangla1:"AR-RAHMAN-BANGLA",bangla2:"AR-RAHMAN-BANGLA",english2:"AR-RAHIM-ENGLISH",chemistry:"AL-KARIM-CHEMISTRY",physics:"AL-MALIK-PHYSICS"};
 const CHAPTERS={chemistry:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়","৬ষ্ঠ অধ্যায়","৭ম অধ্যায়","৮ম অধ্যায়","৯ম অধ্যায়","১০ম অধ্যায়","১১শ অধ্যায়","১২শ অধ্যায়"],math:Array.from({length:17},(_,i)=>`${i+1}ম অধ্যায়`),physics:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়"],english2:["Unit 1","Unit 2","Unit 3","Unit 4","Unit 5","Unit 6","Unit 7","Unit 8","Unit 9","Unit 10","Unit 11","Grammar Practice"],bangla2:["পরিশিষ্ট ১","পরিশিষ্ট ২","পরিশিষ্ট ৩","পরিশিষ্ট ৪","পরিশিষ্ট ১৩","পরিশিষ্ট ১৪","পরিশিষ্ট ১৫","পরিশিষ্ট ১৬"],bangla1:["সুভা","প্রত্যুপকার","নিমগাছ","মানুষ মুহম্মদ (স.)"]};
@@ -107,37 +129,47 @@ let cur={qs:[],idx:0,ans:{},timer:600,interval:null,sub:"",chap:"",name:"",phone
 function go(id){["p-home","p-form","p-exam","p-result","p-leader","p-admin-login","p-admin"].forEach(p=>document.getElementById(p).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="p-home")renderLeaderHome();}
 function showAdmin(){go("p-admin-login");}
 function adminLogin(){if(document.getElementById("adminCodeInput").value.trim()===ADMIN_CODE){go("p-admin");renderAdmin();}else{document.getElementById("adminMsg").textContent="❌ ভুল অ্যাডমিন কোড";}}
-function renderAdmin(){let l=JSON.parse(localStorage.getItem("galib_leader")||"[]");document.getElementById("adminResults").innerHTML=l.length?l.map((x,i)=>`<p>${i+1}. ${x.name} (${x.phone}) - ${x.sub} - <b>${x.score}%</b></p>`).join(""):"এখনো কেউ দেয়নি";}
-function clearAll(){if(confirm("সব ডিলিট?")){localStorage.removeItem("galib_leader");renderAdmin();renderLeaderHome();}}
-function unlockStudent(){let ph=document.getElementById("unlockPhone").value.trim();let sub=document.getElementById("unlockSub").value;let chap=document.getElementById("unlockChap").value.trim();localStorage.removeItem(`done_${ph}_${sub}_${chap}`);alert("লক খুলে দেওয়া হয়েছে");}
-function addQuestion(){let sub=document.getElementById("newQSub").value;let chap=document.getElementById("newQChap").value.trim();let qq=document.getElementById("newQQ").value.trim();let o=[document.getElementById("newQ1").value,document.getElementById("newQ2").value,document.getElementById("newQ3").value,document.getElementById("newQ4").value];let a=parseInt(document.getElementById("newQAns").value);if(!chap||!qq||o.some(x=>!x)){document.getElementById("addQMsg").textContent="সব পূরণ করুন";return;}let arr=JSON.parse(localStorage.getItem("custom_qs")||"[]");arr.push({sub,chap,q:qq,o,a});localStorage.setItem("custom_qs",JSON.stringify(arr));document.getElementById("addQMsg").textContent="✅ সেভ হয়েছে";}
+function renderAdmin(){let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");document.getElementById("adminResults").innerHTML=leaders.length?leaders.map((l,i)=>`<p>${i+1}. ${l.name} (${l.phone}) - ${l.sub} - <b>${l.score}%</b></p>`).join(""):"এখনো কেউ পরীক্ষা দেয়নি";}
+function clearAll(){if(confirm("সব রেজাল্ট ডিলিট করবেন?")){localStorage.removeItem("galib_leader");renderAdmin();renderLeaderHome();alert("ডিলিট হয়ে গেছে");}}
+function unlockStudent(){let ph=document.getElementById("unlockPhone").value.trim();let sub=document.getElementById("unlockSub").value;let chap=document.getElementById("unlockChap").value.trim();localStorage.removeItem(`done_${ph}_${sub}_${chap}`);alert("লক খুলে দেওয়া হয়েছে, শিক্ষার্থী আবার দিতে পারবে");}
+function addQuestion(){let sub=document.getElementById("newQSub").value;let chap=document.getElementById("newQChap").value.trim();let qq=document.getElementById("newQQ").value.trim();let o=[document.getElementById("newQ1").value,document.getElementById("newQ2").value,document.getElementById("newQ3").value,document.getElementById("newQ4").value];let a=parseInt(document.getElementById("newQAns").value);if(!chap||!qq||o.some(x=>!x)){document.getElementById("addQMsg").textContent="সব ঘর পূরণ করুন";return;}let arr=JSON.parse(localStorage.getItem("custom_qs")||"[]");arr.push({sub,chap,q:qq,o,a});localStorage.setItem("custom_qs",JSON.stringify(arr));document.getElementById("addQMsg").textContent="✅ প্রশ্ন সেভ হয়েছে";}
 function onSubjectChange(){let sub=document.getElementById("subject").value;let ch=document.getElementById("chapter");ch.innerHTML="";if(!sub){ch.innerHTML="<option value=''>আগে সাবজেক্ট বাছুন</option>";return;}(CHAPTERS[sub]||[]).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;ch.appendChild(o);});checkFree();}
 document.getElementById("batchCode").addEventListener("input",checkFree);
+function isFreeCode(sub,code){return code && ((CODES[sub]===code) || (code===ADMIN_CODE));}
 function checkFree(){
 let sub=document.getElementById("subject").value;
 let code=document.getElementById("batchCode").value.trim().toUpperCase();
-if(!code){document.getElementById("freeMsg").classList.add("hidden");document.getElementById("wrongCodeMsg").classList.add("hidden");document.getElementById("payBox").style.display="block";return false;}
-let ok=sub&&CODES[sub]===code;
+if(!code){document.getElementById("freeMsg").classList.add("hidden");document.getElementById("wrongCodeMsg").classList.add("hidden");document.getElementById("payBox").style.display="block";document.getElementById("formMsg").textContent="";return false;}
+let ok=isFreeCode(sub,code);
 document.getElementById("freeMsg").classList.toggle("hidden",!ok);
 document.getElementById("wrongCodeMsg").classList.toggle("hidden",ok);
 document.getElementById("payBox").style.display=ok?"none":"block";
+if(ok) document.getElementById("formMsg").textContent="";
 return ok;
 }
-function qBank(sub,chap){let custom=JSON.parse(localStorage.getItem("custom_qs")||"[]").filter(q=>q.sub===sub&&q.chap===chap);let def=[{q:`[${SUB_NAMES[sub]} - ${chap}] মূল ধারণা কোনটি?`,o:["সঠিক ধারণা","ভুল ধারণা","অপ্রাসঙ্গিক","কোনোটিই নয়"],a:0},{q:`সুভা গল্পের লেখক কে?`,o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল","জসীমউদ্দীন","বঙ্কিমচন্দ্র"],a:0},{q:`He ___ to school daily.`,o:["go","goes","went","gone"],a:1},{q:`বলের একক কী?`,o:["নিউটন","জুল","ওয়াট","প্যাসকেল"],a:0}];return [...custom,...def];}
+function qBank(sub,chap){let custom=JSON.parse(localStorage.getItem("custom_qs")||"[]").filter(q=>q.sub===sub&&q.chap===chap);let defaults=[{q:`[${SUB_NAMES[sub]} - ${chap}] এই অধ্যায়ের মূল ধারণা কোনটি?`,o:["সঠিক ধারণা","ভুল ধারণা","অপ্রাসঙ্গিক","কোনোটিই নয়"],a:0},{q:`[${SUB_NAMES[sub]} - ${chap}] নিচের কোনটি সঠিক?`,o:["অপশন ক","অপশন খ - সঠিক","অপশন গ","অপশন ঘ"],a:1},{q:`সুভা গল্পের লেখক কে?`,o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জসীমউদ্দীন","বঙ্কিমচন্দ্র"],a:0},{q:`He ___ to school daily.`,o:["go","goes","went","gone"],a:1},{q:`বলের একক কী?`,o:["নিউটন","জুল","ওয়াট","প্যাসকেল"],a:0},{q:`নিমগাছ গল্পে নিমগাছ কীসের প্রতীক?`,o:["উপকারী কিন্তু অবহেলিত মানুষের","ধনী মানুষের","শহরের","রাজনীতির"],a:0}];return [...custom,...defaults];}
 function startExam(){
-let name=document.getElementById("stuName").value.trim();let phone=document.getElementById("stuPhone").value.trim();let sub=document.getElementById("subject").value;let chap=document.getElementById("chapter").value;let code=document.getElementById("batchCode").value.trim().toUpperCase();let isFree=CODES[sub]===code;let trx=document.getElementById("trxId")?document.getElementById("trxId").value.trim():"";let msg=document.getElementById("formMsg");msg.textContent="";
-if(!name){msg.textContent="⚠️ নাম দিন";return;}if(!phone){msg.textContent="⚠️ মোবাইল দিন";return;}if(!sub){msg.textContent="⚠️ সাবজেক্ট বাছুন";return;}if(!chap){msg.textContent="⚠️ অধ্যায় বাছুন";return;}
-if(code && !isFree){msg.textContent="❌ ভুল কোড - সঠিক কোড WhatsApp থেকে নিন";return;}
+let name=document.getElementById("stuName").value.trim();
+let phone=document.getElementById("stuPhone").value.trim();
+let sub=document.getElementById("subject").value;
+let chap=document.getElementById("chapter").value;
+let code=document.getElementById("batchCode").value.trim().toUpperCase();
+let isFree=isFreeCode(sub,code);
+let trx=document.getElementById("trxId")?document.getElementById("trxId").value.trim():"";
+let msg=document.getElementById("formMsg");msg.textContent="";
+if(!name){msg.textContent="⚠️ নাম দিন";return;}
+if(!phone){msg.textContent="⚠️ মোবাইল নম্বর দিন";return;}
+if(!sub){msg.textContent="⚠️ সাবজেক্ট বাছুন";return;}
+if(!chap){msg.textContent="⚠️ অধ্যায় বাছুন";return;}
+if(code && !isFree){msg.textContent="";document.getElementById("wrongCodeMsg").classList.remove("hidden");return;}
 if(!isFree&&!trx){msg.textContent="⚠️ ব্যাচ কোড দিন অথবা ২০ টাকা পেমেন্ট করে Transaction ID দিন";return;}
 if(localStorage.getItem(`done_${phone}_${sub}_${chap}`)){msg.textContent="⚠️ আপনি এই পরীক্ষাটি ১ বার দিয়ে ফেলেছেন";return;}
-cur={qs:qBank(sub,chap),idx:0,ans:{},timer:600,interval:null,sub,chap,name,phone};document.getElementById("examTitle").textContent=SUB_NAMES[sub]+" - "+chap;go("p-exam");renderQ();clearInterval(cur.interval);cur.interval=setInterval(()=>{cur.timer--;let m=Math.floor(cur.timer/60),s=cur.timer%60;document.getElementById("timer").textContent=`${m}:${s<10?"0"+s:s}`;if(cur.timer<=0)submitExam();},1000);}
-function renderQ(){let q=cur.qs[cur.idx];let card=document.getElementById("qCard");card.classList.remove("qslide");void card.offsetWidth;card.classList.add("qslide");document.getElementById("qText").textContent=`প্রশ্ন ${cur.idx+1}: ${q.q}`;document.getElementById("qCount").textContent=`${cur.idx+1} / ${cur.qs.length}`;document.getElementById("prog").style.width=((cur.idx+1)/cur.qs.length*100)+"%";let box=document.getElementById("opts");box.innerHTML="";q.o.forEach((opt,i)=>{let d=document.createElement("div");d.className="opt"+(cur.ans[cur.idx]===i?" sel":"");d.textContent=opt;d.onclick=()=>{cur.ans[cur.idx]=i;renderQ();};box.appendChild(d);});}
-function nextQ(){if(cur.idx<cur.qs.length-1){cur.idx++;renderQ();}}function prevQ(){if(cur.idx>0){cur.idx--;renderQ();}}
-function submitExam(){clearInterval(cur.interval);let correct=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)correct++;});let total=cur.qs.length,score=Math.round(correct/total*100);localStorage.setItem(`done_${cur.phone}_${cur.sub}_${cur.chap}`,"1");let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");leaders.push({name:cur.name,sub:SUB_NAMES[cur.sub]+" - "+cur.chap,score,phone:cur.phone});leaders.sort((a,b)=>b.score-a.score);localStorage.setItem("galib_leader",JSON.stringify(leaders.slice(0,100)));document.getElementById("resName").textContent=cur.name;document.getElementById("resSub").textContent=SUB_NAMES[cur.sub]+" - "+cur.chap;document.getElementById("resScore").textContent=score+"%";document.getElementById("resCorrect").textContent=correct;document.getElementById("resWrong").textContent=total-correct;document.getElementById("review").innerHTML="<h3>উত্তরপত্র</h3>"+cur.qs.map((q,i)=>`<p><b>${i+1}.</b> ${q.q}<br>✅ ${q.o[q.a]} | আপনার: ${cur.ans[i]!==undefined?q.o[cur.ans[i]]:"দেননি"} ${cur.ans[i]===q.a?"✅":"❌"}</p>`).join("");go("p-result");}
-function makeCert(){let leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");let rank=leaders.findIndex(l=>l.phone===cur.phone)+1;let score=document.getElementById("resScore").textContent;document.getElementById("certArea").innerHTML=`<div class="cert"><p>✦ ✦ ✦</p><h1>গালিব একাডেমী</h1><p>PREMIUM CERTIFICATE</p><hr><p>এই মর্মে প্রত্যয়ন করা যাইতেছে যে</p><h2>${cur.name}</h2><p><b>${SUB_NAMES[cur.sub]} - ${cur.chap}</b></p><h2 style="color:#16a34a">নম্বর: ${score} | র‍্যাংক: ${rank}</h2><p class="small">ID: GALIB-${Date.now().toString().slice(-6)} | নগদ / WhatsApp: 01734505869</p><p>🌙 গালিব একাডেমী - শিক্ষাই আলো</p><button onclick="window.print()" style="background:#92400e">🖨️ প্রিন্ট / PDF</button></div>`;}
-function renderLeader(){let l=JSON.parse(localStorage.getItem("galib_leader")||"[]");document.getElementById("leaderBody").innerHTML=l.length?l.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.sub}</td><td><b>${x.score}%</b></td></tr>`).join(""):`<tr><td colspan="4">এখনো কেউ দেয়নি</td></tr>`;}
-function renderLeaderHome(){let l=JSON.parse(localStorage.getItem("galib_leader")||"[]").slice(0,3);document.getElementById("leaderHome").innerHTML=l.length?l.map((x,i)=>`<p>${i+1}. ${x.name} - ${x.sub} - <b>${x.score}%</b></p>`).join(""):"<p class='small'>এখনো কেউ দেয়নি। আপনিই প্রথম হোন!</p>";}
-renderLeaderHome();
-</script>
-</body>
-</html>
+cur={qs:qBank(sub,chap),idx:0,ans:{},timer:600,interval:null,sub,chap,name,phone};
+document.getElementById("examTitle").textContent=SUB_NAMES[sub]+" - "+chap;
+go("p-exam");renderQ();clearInterval(cur.interval);
+cur.interval=setInterval(()=>{cur.timer--;let m=Math.floor(cur.timer/60),s=cur.timer%60;document.getElementById("timer").textContent=`${m}:${s<10?"0"+s:s}`;if(cur.timer<=0)submitExam();},1000);
+}
+function renderQ(){let q=cur.qs[cur.idx];let card=document.getElementById("qCard");card.classList.remove("qslide");void card.offsetWidth;card.classList.add("qslide");document.getElementById("qText").textContent=`প্রশ্ন ${cur.idx+1}: ${q.q}`;document.getElementById("qCount").textContent=`${cur.idx+1} / ${cur.qs.length} টি প্রশ্ন`;document.getElementById("prog").style.width=((cur.idx+1)/cur.qs.length*100)+"%";let box=document.getElementById("opts");box.innerHTML="";q.o.forEach((opt,i)=>{let d=document.createElement("div");d.className="opt"+(cur.ans[cur.idx]===i?" sel":"");d.textContent=opt;d.onclick=()=>{cur.ans[cur.idx]=i;renderQ();};box.appendChild(d);});}
+function nextQ(){if(cur.idx<cur.qs.length-1){cur.idx++;renderQ();}}
+function prevQ(){if(cur.idx>0){cur.idx--;renderQ();}}
+function submitExam(){clearInterval(cur.interval);let correct=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)correct++;});let total=cur.qs.length,score=Math.round(correct/total*100);localStorage.setItem(`done_${cur.phone}_${cur.sub}_${cur.chap}`,"1");let leaders=JSON.parse(localStorag
