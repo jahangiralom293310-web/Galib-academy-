@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334155;
 <!-- এই বাটনটা এখন ২ ভাবে কাজ করবে, একটা ফেল হলেও আরেকটা চলবে -->
 <button type="button" onclick="showPage('p-form');return false;">🚀 পরীক্ষা শুরু করুন</button>
 </div>
-<div class="card"><h2>📚 সাবজেক্ট</h2><div class="grid"><div class="card" style="margin:0">🧪 <b>রসায়ন</b><br><span class="small">১২ অধ্যায়</span></div><div class="card" style="margin:0">📐 <b>গণিত</b><br><span class="small">১৭ অধ্যায়</span></div><div class="card" style="margin:0">⚡ <b>পদার্থবিজ্ঞান</b><br><span class="small">৫ অধ্যায়</span></div><div class="card" style="margin:0">🇬🇧 <b>ইংরেজি ২য় পত্র</b><br><span class="small">Grammar + Unit 1-11</span></div><div class="card" style="margin:0">📖 <b>বাংলা ২য় পত্র</b><br><span class="small">পরিশিষ্ট ১-৪, ১৩-১৬</span></div><div class="card" style="margin:0">🌸 <b>বাংলা ১ম পত্র</b><br><span class="small">সুভা, প্রত্যুপকার, নিমগাছ, মানুষ মুহম্মদ (স.)</span></div></div></div>
+<div class="card"><h2>📚 সাবজেক্ট</h2><div class="grid"><div class="card" style="margin:0">🧪 <b>রসায়ন</b><br><span class="small">১২ অধ্যায়</span></div><div class="card" style="margin:0">📐 <b>গণিত</b><br><span class="small">১৭ অধ্যায়</span></div><div class="card" style="margin:0">⚡ <b>পদার্থবিজ্ঞান</b><br><span class="small">৫ অধ্যায়</span></div><div class="card" style="margin:0">🇬🇧 <b>ইংরেজি ২য় পত্র</b><br><span class="small">Grammar + Unit 1-11</span></div><div class="card" style="margin:0">📖 <b>বাংলা ২য় পত্র</b><br><span class="small">শব্দ, দ্বিত্ব, বচন, সংখ্যাবাচক ও পরিশিষ্ট ১-১৬</span></div><div class="card" style="margin:0">🌸 <b>বাংলা ১ম পত্র</b><br><span class="small">সুভা, প্রত্যুপকার, নিমগাছ, মানুষ মুহম্মদ (স.)</span></div></div></div>
 <div class="card"><h2>🏆 লিডারবোর্ড</h2><div id="leaderHome"></div><button type="button" class="sec" onclick="showPage('p-leader');renderLeader();">সব দেখুন</button></div>
 </div>
 
@@ -97,109 +97,155 @@ function showPage(id){
 }
 function go(id){ showPage(id); }
 
+function fmt(str){
+  if(!str) return "";
+  return String(str)
+    .replace(/\$/g, "")
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+    .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+    .replace(/\^\{([^{}]+)\}/g, "^($1)")
+    .replace(/\\times/g, "×")
+    .replace(/\\div/g, "÷")
+    .replace(/\\pm/g, "±")
+    .replace(/\\le/g, "≤")
+    .replace(/\\ge/g, "≥")
+    .replace(/\\neq/g, "≠")
+    .replace(/\\infty/g, "∞")
+    .replace(/\\pi/g, "π")
+    .replace(/\\theta/g, "θ")
+    .replace(/\\alpha/g, "α")
+    .replace(/\\beta/g, "β")
+    .replace(/\\gamma/g, "γ")
+    .replace(/\\Delta/g, "Δ")
+    .replace(/\\triangle/g, "△")
+    .replace(/\\angle/g, "∠")
+    .replace(/\\perp/g, "⊥")
+    .replace(/\\parallel/g, "∥")
+    .replace(/\\cup/g, "∪")
+    .replace(/\\cap/g, "∩")
+    .replace(/\\subset/g, "⊂")
+    .replace(/\\subseteq/g, "⊆")
+    .replace(/\\supset/g, "⊃")
+    .replace(/\\emptyset/g, "∅")
+    .replace(/\\in/g, "∈")
+    .replace(/\\notin/g, "∉")
+    .replace(/\\to/g, "→")
+    .replace(/\\propto/g, "∝")
+    .replace(/\\sum/g, "∑")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\ldots/g, "...")
+    .replace(/\\dots/g, "...")
+    .replace(/\\log/g, "log")
+    .replace(/\\sin/g, "sin")
+    .replace(/\\cos/g, "cos")
+    .replace(/\\tan/g, "tan")
+    .replace(/\\cot/g, "cot")
+    .replace(/\\sec/g, "sec")
+    .replace(/\\csc/g, "csc")
+    .replace(/\\bar\{9\}/g, "9̅")
+    .replace(/\\dot\{([^{}]+)\}/g, "$1̇")
+    .replace(/[{}]/g, "");
+}
+
 var ADMIN_CODE="GALIB-ADMIN-2026";
 var CODES={math:"ALHAMDULILLAH-GONIT",bangla1:"AR-RAHMAN-BANGLA",bangla2:"AR-RAHMAN-BANGLA",english2:"AR-RAHIM-ENGLISH",chemistry:"AL-KARIM-CHEMISTRY",physics:"AL-MALIK-PHYSICS"};
-var CHAPTERS={chemistry:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়","৬ষ্ঠ অধ্যায়","৭ম অধ্যায়","৮ম অধ্যায়","৯ম অধ্যায়","১০ম অধ্যায়","১১শ অধ্যায়","১২শ অধ্যায়"],math:["1ম অধ্যায়","2ম অধ্যায়","3ম অধ্যায়","4ম অধ্যায়","5ম অধ্যায়","6ম অধ্যায়","7ম অধ্যায়","8ম অধ্যায়","9ম অধ্যায়","10ম অধ্যায়","11ম অধ্যায়","12ম অধ্যায়","13ম অধ্যায়","14ম অধ্যায়","15ম অধ্যায়","16ম অধ্যায়","17ম অধ্যায়"],physics:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়"],english2:["Unit 1","Unit 2","Unit 3","Unit 4","Unit 5","Unit 6","Unit 7","Unit 8","Unit 9","Unit 10","Unit 11","Grammar Practice"],bangla2:["পরিশিষ্ট ১","পরিশিষ্ট ২","পরিশিষ্ট ৩","পরিশিষ্ট ৪","পরিশিষ্ট ১৩","পরিশিষ্ট ১৪","পরিশিষ্ট ১৫","পরিশিষ্ট ১৬"],bangla1:["সুভা","প্রত্যুপকার","নিমগাছ","মানুষ মুহম্মদ (স.)"]};
+var CHAPTERS={
+  chemistry:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়","৬ষ্ঠ অধ্যায়","৭ম অধ্যায়","৮ম অধ্যায়","৯ম অধ্যায়","১০ম অধ্যায়","১১শ অধ্যায়","১২শ অধ্যায়"],
+  math:["1ম অধ্যায়","2ম অধ্যায়","3ম অধ্যায়","4ম অধ্যায়","5ম অধ্যায়","6ম অধ্যায়","7ম অধ্যায়","8ম অধ্যায়","9ম অধ্যায়","10ম অধ্যায়","11ম অধ্যায়","12ম অধ্যায়","13ম অধ্যায়","14ম অধ্যায়","15ম অধ্যায়","16ম অধ্যায়","17ম অধ্যায়"],
+  physics:["১ম অধ্যায়","২য় অধ্যায়","৩য় অধ্যায়","৪র্থ অধ্যায়","৫ম অধ্যায়"],
+  english2:["Grammar Practice","Unit 1","Unit 2","Unit 3","Unit 4","Unit 5","Unit 6","Unit 7","Unit 8","Unit 9","Unit 10","Unit 11"],
+  bangla2:["শব্দ ও পদ","শব্দের শ্রেণি ও দ্বিত্ব শব্দ","নরবাচক ও নারীবাচক শব্দ","সংখ্যাবাচক শব্দ","পরিশিষ্ট ১","পরিশিষ্ট ২","পরিশিষ্ট ৩","পরিশিষ্ট ৪","পরিশিষ্ট ১৩","পরিশিষ্ট ১৪","পরিশিষ্ট ১৫","পরিশিষ্ট ১৬"],
+  bangla1:["সুভা","প্রত্যুপকার","নিমগাছ","মানুষ মুহম্মদ (স.)"]
+};
 var SUB_NAMES={chemistry:"রসায়ন",math:"গণিত",physics:"পদার্থবিজ্ঞান",english2:"ইংরেজি ২য় পত্র",bangla2:"বাংলা ২য় পত্র",bangla1:"বাংলা ১ম পত্র"};
 var cur={qs:[],idx:0,ans:{},timer:600,interval:null,sub:"",chap:"",name:"",phone:""};
 
-function adminLogin(){ if(document.getElementById("adminCodeInput").value.trim()===ADMIN_CODE){ showPage('p-admin'); renderAdmin(); } else { document.getElementById("adminMsg").textContent="❌ ভুল অ্যাডমিন কোড"; } }
-function renderAdmin(){ var l=JSON.parse(localStorage.getItem("galib_leader")||"[]"); document.getElementById("adminResults").innerHTML=l.length?l.map(function(x,i){return "<p>"+(i+1)+". "+x.name+" ("+x.phone+") - "+x.sub+" - <b>"+x.score+"%</b></p>"}).join(""):"এখনো কেউ দেয়নি"; }
-function clearAll(){ if(confirm("সব ডিলিট?")){ localStorage.removeItem("galib_leader"); renderAdmin(); renderLeaderHome(); } }
-function unlockStudent(){ var ph=document.getElementById("unlockPhone").value.trim(); var sub=document.getElementById("unlockSub").value; var chap=document.getElementById("unlockChap").value.trim(); localStorage.removeItem("done_"+ph+"_"+sub+"_"+chap); alert("লক খুলে দেওয়া হয়েছে"); }
-function resetMyLock(){ var phone=document.getElementById("stuPhone").value.trim(); var sub=document.getElementById("subject").value; var chap=document.getElementById("chapter").value; if(!phone||!sub||!chap){ alert("আগে মোবাইল, সাবজেক্ট, অধ্যায় বাছুন"); return; } localStorage.removeItem("done_"+phone+"_"+sub+"_"+chap); alert("লক খুলে গেছে! এখন আবার পরীক্ষা শুরু করুন চাপুন"); }
-function addQuestion(){ var sub=document.getElementById("newQSub").value; var chap=document.getElementById("newQChap").value.trim(); var qq=document.getElementById("newQQ").value.trim(); var o=[document.getElementById("newQ1").value,document.getElementById("newQ2").value,document.getElementById("newQ3").value,document.getElementById("newQ4").value]; var a=parseInt(document.getElementById("newQAns").value); if(!chap||!qq||o.some(function(x){return !x})){ document.getElementById("addQMsg").textContent="সব পূরণ করুন"; return; } var arr=JSON.parse(localStorage.getItem("custom_qs")||"[]"); arr.push({sub:sub,chap:chap,q:qq,o:o,a:a}); localStorage.setItem("custom_qs",JSON.stringify(arr)); document.getElementById("addQMsg").textContent="✅ সেভ হয়েছে"; }
-
-document.getElementById("subject").addEventListener("change", function(){
-  var sub=this.value; var ch=document.getElementById("chapter"); ch.innerHTML="";
-  if(!sub){ ch.innerHTML="<option value=''>আগে সাবজেক্ট বাছুন</option>"; return; }
-  CHAPTERS[sub].forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; ch.appendChild(o); });
-  checkFree();
-});
-document.getElementById("batchCode").addEventListener("input", checkFree);
-function isFreeCode(sub,code){ return code && ((CODES[sub]===code) || (code===ADMIN_CODE)); }
-function checkFree(){
-  var sub=document.getElementById("subject").value;
-  var code=document.getElementById("batchCode").value.trim().toUpperCase();
-  if(!code){ document.getElementById("freeMsg").style.display="none"; document.getElementById("wrongCodeMsg").style.display="none"; document.getElementById("payBox").style.display="block"; return false; }
-  var ok=isFreeCode(sub,code);
-  document.getElementById("freeMsg").style.display=ok?"block":"none";
-  document.getElementById("wrongCodeMsg").style.display=ok?"none":"block";
-  document.getElementById("payBox").style.display=ok?"none":"block";
-  return ok;
-}
-function qBank(sub,chap){
-  var custom=JSON.parse(localStorage.getItem("custom_qs")||"[]").filter(function(q){return q.sub===sub&&q.chap===chap});
-  var def=[{q:"["+SUB_NAMES[sub]+" - "+chap+"] মূল ধারণা কোনটি?",o:["সঠিক ধারণা","ভুল ধারণা","অপ্রাসঙ্গিক","কোনোটিই নয়"],a:0},{q:"সুভা গল্পের লেখক কে?",o:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল","জসীমউদ্দীন","বঙ্কিমচন্দ্র"],a:0},{q:"He ___ to school daily.",o:["go","goes","went","gone"],a:1},{q:"বলের একক কী?",o:["নিউটন","জুল","ওয়াট","প্যাসকেল"],a:0}];
-  return custom.concat(def);
-}
-function startExam(){
-  var name=document.getElementById("stuName").value.trim();
-  var phone=document.getElementById("stuPhone").value.trim();
-  var sub=document.getElementById("subject").value;
-  var chap=document.getElementById("chapter").value;
-  var code=document.getElementById("batchCode").value.trim().toUpperCase();
-  var isFree=isFreeCode(sub,code);
-  var trx=document.getElementById("trxId")?document.getElementById("trxId").value.trim():"";
-  var msg=document.getElementById("formMsg"); msg.textContent="";
-  if(!name){ msg.textContent="⚠️ নাম দিন"; return; }
-  if(!phone){ msg.textContent="⚠️ মোবাইল দিন"; return; }
-  if(!sub){ msg.textContent="⚠️ সাবজেক্ট বাছুন"; return; }
-  if(!chap){ msg.textContent="⚠️ অধ্যায় বাছুন"; return; }
-  if(code && !isFree){ msg.textContent="❌ ভুল কোড"; return; }
-  if(!isFree && !trx){ msg.textContent="⚠️ ব্যাচ কোড দিন অথবা ২০ টাকা পেমেন্ট করে Transaction ID দিন"; return; }
-  if(localStorage.getItem("done_"+phone+"_"+sub+"_"+chap)){ msg.textContent="⚠️ আপনি এই পরীক্ষাটি ১ বার দিয়ে ফেলেছেন। নিচের 🔄 লক রিসেট চাপুন"; return; }
-  cur={qs:qBank(sub,chap),idx:0,ans:{},timer:600,interval:null,sub:sub,chap:chap,name:name,phone:phone};
-  document.getElementById("examTitle").textContent=SUB_NAMES[sub]+" - "+chap;
-  showPage('p-exam'); renderQ();
-  clearInterval(cur.interval);
-  cur.interval=setInterval(function(){ cur.timer--; var m=Math.floor(cur.timer/60), s=cur.timer%60; document.getElementById("timer").textContent=m+":"+(s<10?"0"+s:s); if(cur.timer<=0) submitExam(); },1000);
-}
-function renderQ(){
-  var q=cur.qs[cur.idx];
-  document.getElementById("qText").textContent="প্রশ্ন "+(cur.idx+1)+": "+q.q;
-  document.getElementById("qCount").textContent=(cur.idx+1)+" / "+cur.qs.length;
-  var box=document.getElementById("opts"); box.innerHTML="";
-  q.o.forEach(function(opt,i){
-    var d=document.createElement("div"); d.className="opt"+(cur.ans[cur.idx]===i?" sel":""); d.textContent=opt;
-    d.onclick=function(){ cur.ans[cur.idx]=i; renderQ(); };
-    box.appendChild(d);
-  });
-}
-function nextQ(){ if(cur.idx<cur.qs.length-1){ cur.idx++; renderQ(); } }
-function prevQ(){ if(cur.idx>0){ cur.idx--; renderQ(); } }
-function submitExam(){
-  clearInterval(cur.interval);
-  var correct=0; cur.qs.forEach(function(q,i){ if(cur.ans[i]===q.a) correct++; });
-  var total=cur.qs.length, score=Math.round(correct/total*100);
-  localStorage.setItem("done_"+cur.phone+"_"+cur.sub+"_"+cur.chap,"1");
-  var leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");
-  leaders.push({name:cur.name,sub:SUB_NAMES[cur.sub]+" - "+cur.chap,score:score,phone:cur.phone});
-  leaders.sort(function(a,b){return b.score-a.score});
-  localStorage.setItem("galib_leader",JSON.stringify(leaders.slice(0,100)));
-  document.getElementById("resName").textContent=cur.name;
-  document.getElementById("resSub").textContent=SUB_NAMES[cur.sub]+" - "+cur.chap;
-  document.getElementById("resScore").textContent=score+"%";
-  document.getElementById("resCorrect").textContent=correct;
-  document.getElementById("resWrong").textContent=total-correct;
-  document.getElementById("review").innerHTML="<h3>উত্তরপত্র</h3>"+cur.qs.map(function(q,i){ return "<p><b>"+(i+1)+".</b> "+q.q+"<br>✅ "+q.o[q.a]+" | আপনার: "+(cur.ans[i]!==undefined?q.o[cur.ans[i]]:"দেননি")+"</p>"; }).join("");
-  showPage('p-result');
-}
-function makeCert(){
-  var leaders=JSON.parse(localStorage.getItem("galib_leader")||"[]");
-  var rank=leaders.findIndex(function(l){return l.phone===cur.phone})+1;
-  var score=document.getElementById("resScore").textContent;
-  document.getElementById("certArea").innerHTML='<div class="cert"><h1>গালিব একাডেমী</h1><p>PREMIUM CERTIFICATE</p><hr><p>এই মর্মে প্রত্যয়ন করা যাইতেছে যে</p><h2>'+cur.name+'</h2><p><b>'+SUB_NAMES[cur.sub]+' - '+cur.chap+'</b></p><h2>নম্বর: '+score+' | র‍্যাংক: '+rank+'</h2><p>নগদ / WhatsApp: 01734505869</p><button onclick="window.print()" style="background:#92400e">🖨️ প্রিন্ট / PDF</button></div>';
-}
-function renderLeader(){
-  var l=JSON.parse(localStorage.getItem("galib_leader")||"[]");
-  document.getElementById("leaderBody").innerHTML=l.length?l.map(function(x,i){ return "<tr><td>"+(i+1)+"</td><td>"+x.name+"</td><td>"+x.sub+"</td><td><b>"+x.score+"%</b></td></tr>"; }).join(""):"<tr><td colspan='4'>এখনো কেউ দেয়নি</td></tr>";
-}
-function renderLeaderHome(){
-  var l=JSON.parse(localStorage.getItem("galib_leader")||"[]").slice(0,3);
-  document.getElementById("leaderHome").innerHTML=l.length?l.map(function(x,i){ return "<p>"+(i+1)+". "+x.name+" - "+x.sub+" - <b>"+x.score+"%</b></p>"; }).join(""):"<p class='small'>এখনো কেউ দেয়নি। আপনিই প্রথম হোন!</p>";
-}
-renderLeaderHome();
-</script>
-</body>
-                                                                                                                                                                                                                                                                                                                 </html>
+var QUESTION_BANK = {
+  bangla2: {
+    "শব্দ ও পদ": [
+      {q:"১. বাক্যের বাইরে থাকা অর্থবোধক ধ্বনিসমষ্টিকে কী বলে?",o:["বাক্য","পদ","শব্দ","ধ্বনি"],a:2},
+      {q:"২. শব্দের ক্ষুদ্রতম অংশ কোনটি?",o:["বর্ণ","ধ্বনি","পদ","বাক্য"],a:1},
+      {q:"৩. মনের ভাব প্রকাশে মানুষ প্রথমে ব্যবহার করে -",o:["বর্ণ","ধ্বনি","শব্দ","পদ"],a:1},
+      {q:"৪. শব্দ গঠিত হয় -",o:["ধ্বনি দিয়ে","বর্ণ দিয়ে","পদ দিয়ে","বাক্য দিয়ে"],a:1},
+      {q:"৫. পদ কাকে বলে?",o:["বাক্যে ব্যবহৃত শব্দকে","বাক্যের বাইরের শব্দকে","ধ্বনির সমষ্টিকে","বর্ণের সমষ্টিকে"],a:0},
+      {q:"৬. অর্থের ভিত্তিতে শব্দ কত প্রকার?",o:["দুই","তিন","চার","পাঁচ"],a:1},
+      {q:"৭. যৌগিক শব্দ কোনটি?",o:["সন্দেশ","হস্তী","গায়ক","পঙ্কজ"],a:2},
+      {q:"৮. রূঢ় শব্দ কোনটি?",o:["গায়ক","সন্দেশ","পঙ্কজ","কর্তব্য"],a:1},
+      {q:"৯. যোগরূঢ় শব্দ কোনটি?",o:["গায়ক","সন্দেশ","পঙ্কজ","হস্তী"],a:2},
+      {q:"১০. মৌলিক শব্দ কোনটি?",o:["হাতা","কলমদানি","হাত","পায়ে"],a:2},
+      {q:"১১. সাধিত শব্দ কোনটি?",o:["মা","বাবা","হাতা","বই"],a:2},
+      {q:"১২. তৎসম শব্দ কোনটি?",o:["চাঁদ","চন্দ্র","হাত","মাটি"],a:1}
+    ],
+    "শব্দের শ্রেণি ও দ্বিত্ব শব্দ": [
+      {q:"১৩. তদ্ভব শব্দ কোনটি?",o:["চন্দ্র","সূর্য","চাঁদ","বৃক্ষ"],a:2},
+      {q:"১৪. অর্ধ-তৎসম শব্দ কোনটি?",o:["চন্দ্র","চাঁদ","কেষ্ট","কুলা"],a:2},
+      {q:"১৫. দেশি শব্দ কোনটি?",o:["চশমা","স্কুল","কুলা","কলম"],a:2},
+      {q:"১৬. বিদেশি শব্দ কোনটি?",o:["চন্দ্র","চাঁদ","কুলা","স্কুল"],a:3},
+      {q:"১৭. অনুকার দ্বিত্ব কোনটি?",o:["কুটকুট","ঝকঝক","টুকটুক","চকচক"],a:2},
+      {q:"১৮. কোনটি অনুকার দ্বিত্বের উদাহরণ?",o:["গরম গরম","সুরে সুরে","ফুটফাট","চুপচাপ"],a:3},
+      {q:"১৯. ‘ঝর-ঝর’ শব্দটি কোন প্রকার শব্দ?",o:["অনুকার দ্বিত্ব","পুনরাবৃত্ত দ্বিত্ব","পদান্তর","ধ্বন্যাত্মক দ্বিত্ব"],a:3},
+      {q:"২০. ‘শর-শর’ শব্দটি কোন প্রকার শব্দ?",o:["অনুকার দ্বিত্ব","পদান্তর","ধ্বন্যাত্মক","পুনরাবৃত্ত দ্বিত্ব"],a:2},
+      {q:"২১. ‘গরম গরম’ শব্দটি কোন প্রকার শব্দ?",o:["অনুকার দ্বিত্ব","ধ্বন্যাত্মক দ্বিত্ব","পুনরাবৃত্ত দ্বিত্ব","পদান্তর"],a:2},
+      {q:"২২. ‘ঝনঝন’ শব্দটি কোন প্রকার শব্দ?",o:["অনুকার দ্বিত্ব","ধ্বন্যাত্মক দ্বিত্ব","পুনরাবৃত্ত দ্বিত্ব","পদান্তর"],a:1},
+      {q:"২৩. কোনটি ধ্বন্যাত্মক দ্বিত্বের উদাহরণ?",o:["ঝম ঝম","ধক ধক","টুস টুস","ঝিলমিল"],a:0},
+      {q:"২৪. ‘অনুকার দ্বিত্ব’ কোনটি?",o:["ঝম ঝম","টুকটাক","কুটকুট","চকচক"],a:1},
+      {q:"২৫. ‘ধ্বন্যাত্মক দ্বিত্ব’ কোনটি?",o:["ঝমঝম","ঝিলমিল","শোঁ শোঁ","চুপচাপ"],a:0},
+      {q:"২৬. ‘ঝিলমিল’ শব্দটি কোন শব্দদ্বৈতের উদাহরণ?",o:["ধ্বন্যাত্মক","পুনরাবৃত্ত","অনুকার","অনুকার"],a:0},
+      {q:"২৭. ‘ধন্যাত্মক দ্বিত্বের উদাহরণ হচ্ছে —’",o:["চুপচাপ","ধকধক","ঝিলমিল","কেক-টেক"],a:1},
+      {q:"২৮. নিচের কোন ধ্বন্যাত্মক দ্বিত্বের মাঝখানে স্বরধ্বনির আগমন ঘটেছে?",o:["ঝকঝক","খটখট","পটপট","পাঁপপুট"],a:3},
+      {q:"২৯. ‘পটাপট’ কী ধরনের শব্দ?",o:["ধ্বন্যাত্মক দ্বিত্ব","অনুকার দ্বিত্ব","পুনরাবৃত্ত দ্বিত্ব","যৌগিক শব্দ"],a:0}
+    ],
+    "নরবাচক ও নারীবাচক শব্দ": [
+      {q:"৩০. কোনটি নিত্য নরবাচক শব্দ?",o:["ছেলে","নেতা","কুত্তার","কুলের"],a:2},
+      {q:"৩১. কোনটি নিত্য নরবাচক শব্দ?",o:["শিক্ষক","কবি","ঢোলক","কুত্তার"],a:3},
+      {q:"৩২. কোনটি নারীবাচক শব্দ?",o:["লোক","কন্যা","রানী","গাভী"],a:3},
+      {q:"৩৩. কোনটি নিত্য নরবাচক শব্দ?",o:["কবি","মেথর","কৃতদার","চকমকি"],a:2},
+      {q:"৩৪. ‘প্রত্যয় যোগে নারীবাচক শব্দ গঠিত হয়েছে নিচের কোনটিতে?",o:["বিবাহ","বেগম","শ্রীমতী","মেয়ে"],a:2},
+      {q:"৩৫. নিচের কোন নারীবাচক শব্দের সঙ্গে নরবাচক শব্দের গঠনগত মিল নেই?",o:["শিক্ষক","বেগম","রাছিন","সতীন"],a:3},
+      {q:"৩৬. ‘অভিনেতা’ শব্দের নারীবাচক শব্দ কোনটি?",o:["অভিনেত্রী","অভিনেতা","অভিনেত্রা","অভিনেত্রিনী"],a:0},
+      {q:"৩৭. ‘নেতা’ শব্দের নারীবাচক রূপ কোনটি?",o:["নেতা","নেত্রী","নেতিনী","নেতাই"],a:1},
+      {q:"৩৮. ‘শিক্ষক’ শব্দের নারীবাচক রূপ কোনটি?",o:["শিক্ষকা","শিক্ষিকা","শিক্ষকী","শিক্ষয়িত্রী"],a:1},
+      {q:"৩৯. ‘লেখক’ শব্দের নারীবাচক রূপ কোনটি?",o:["লেখকা","লেখিকা","লেখকী","লেখয়িত্রী"],a:1},
+      {q:"৪০. ‘গায়ক’ শব্দের নারীবাচক রূপ কোনটি?",o:["গায়কা","গায়িকা","গায়কী","গায়িকিনি"],a:1},
+      {q:"৪১. ‘বাঘ’ শব্দের নারীবাচক রূপ কোনটি?",o:["বাঘা","বাঘিনি","বাঘিনী","বাঘি"],a:1},
+      {q:"৪২. ‘সিংহ’ শব্দের নারীবাচক রূপ কোনটি?",o:["সিংহা","সিংহিনি","সিংহী","সিংহিনী"],a:1}
+    ],
+    "সংখ্যাবাচক শব্দ": [
+      {q:"৪৩. সংখ্যাবাচক কয় প্রকার?",o:["দুই","তিন","চার","পাঁচ"],a:0},
+      {q:"৪৪. কোনটি ক্রমবাচক সংখ্যাশব্দ?",o:["একাদশ","সপ্তমী","চৌঠা","চার"],a:3},
+      {q:"৪৫. ‘চৌঠা’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:2},
+      {q:"৪৬. ‘গারোই’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:2},
+      {q:"৪৭. ‘তেয়াইশ’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:0},
+      {q:"৪৮. ‘দোসরা’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:2},
+      {q:"৪৯. তারিখ পূরণবাচকের ক্ষেত্রে কোনটি ভুল?",o:["১লা","২রা","৩রা","৪ঠা"],a:0},
+      {q:"৫০. কোনটি তারিখবাচক সংখ্যাশব্দ?",o:["দশমী","দশই","১০ম","১০"],a:1},
+      {q:"৫১. ‘দশমী’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:2},
+      {q:"৫২. ‘সাত’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:0},
+      {q:"৫৩. ‘তেয়াইশ’ কী ধরনের সংখ্যাবাচক শব্দ?",o:["সাধারণ পূরণবাচক","গণনাবাচক","ক্রমবাচক","ভগ্নাংশ পূরণবাচক"],a:2},
+      {q:"৫৪. ‘দশম’ কোন সংখ্যাবাচক শব্দ?",o:["ক্রমবাচক","গণনাবাচক","তারিখবাচক","পূরণবাচক"],a:3},
+      {q:"৫৫. মাসের চতুর্থ দিন বোঝাতে তারিখ পূরণবাচক শব্দের কোনটি?",o:["পহেলা","দোসরা","তেসরা","চৌঠা"],a:3},
+      {q:"৫৬. নিচের কোনটি ভগ্নাংশ পূরণবাচক সংখ্যা শব্দের উদাহরণ?",o:["দ্বি","তৃতীয়","তেসরা","তেহাই"],a:3},
+      {q:"৫৭. ভগ্নাংশ পূরণবাচক সংখ্যা কোনটি?",o:["দোসরা","সাড়ে","নবম","দশ"],a:1},
+      {q:"৫৮. ‘তেহাই’ কী ধরনের সংখ্যাবাচক শব্দ?",o:["সাধারণ পূরণবাচক","গণনাবাচক","ক্রমবাচক","ভগ্নাংশ পূরণবাচক"],a:3},
+      {q:"৫৯. নিচের কোনটি ভগ্নাংশ পূরণবাচক সংখ্যাশব্দ?",o:["তেহাই","তেহাইশ","দ্বাদশী","পহেলা"],a:0}
+    ]
+  },
+  bangla1: {
+    "নিমগাছ": [
+      {q:"‘নিমগাছ’ গল্পটির লেখক কে?",o:["শরৎচন্দ্র চট্টোপাধ্যায়","বলাইচাঁদ মুখোপাধ্যায় (বনফুল)","বিভূতিভূষণ বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়"],a:1},
+      {q:"‘নিমগাছ’ গল্পটি বনফুলের কোন গ্রন্থ থেকে সংকলিত হয়েছে?",o:["বনফুলের গল্প","অদৃশ্যলোক","বাহুল্য","তন্বী"],a:1},
+      {q:"বনফুলের প্রকৃত নাম কী?",o:["বলাইচাঁদ মুখোপাধ্যায়","প্রমথ চৌধুরী","রাজশেখর বসু","সমরেশ বসু"],a:0},
+      {q:"লোকজন নিমগাছের ছাল ছাড়িয়ে নিয়ে কী করে?",o:["বেটে গায়ে মাখে","সেদ্ধ করে খায়","রোদে শুকিয়ে রাখে","গুঁড়ো করে রাখে"],a:1},
+      {q:"নিমপাতা পিষে কেউ কেউ কী করে?",o:["শরবত বানায়","গায়ে মাখে","চুলে লাগায়","জ্বালানি হিসেবে ব্যবহার করে"],a:1},
+      {q:"নিমপাতা ও বেগুন একসঙ্গে ভেজে খেলে কীসের উপকার হয়?",o:["চোখের","যকৃতের","হৃদযন্ত্রের","ফুসফুসের"],a:1},
+      {q:"নিমের কচি ডাল ভেঙে লোকজন কী করে?",o:["আগুন জ্বালায়","চিবোয়","ঘর সাজায়","ঝাঁটা বানায়"],a:1},
+      {q:"নিমের কচি ডাল চিবোলে কী ভালো থাকে?",o:["গলা","দাঁত","পেট","জিহ্বা"],a:1},
+      {q:"কারা নিমগাছের প্রশংসায় পঞ্চমুখ?",o:["কবিরাজরা","কৃষকরা","চিকিৎসকরা","গৃহিণীরা"],a:0},
+      {q:"নিমগাছের হাওয়া কীসের জন্য ভালো?",o:["মনের","স্বাস্থ্যের","চোখের","ত্বকের"],a:1},
+      {q:"“তাই তোরে কেউ কাটে না।” — এখানে ‘তোরে’ বলতে কাকে বোঝানো হয়েছে?",o:["বটগাছকে","নিমগাছকে","আমগাছকে","শেওড়াগাছকে"],a:1},
+      {q:"নিমগাছের চারপাশ কেমন থাকে?",o:["পরিষ্কার-পরিচ্ছন্ন","আবর্জনা জমে এসে দাঁড়িয়েছে","ফুলে ফুলে ভরা","ঘাসে ঢাকা"],a:1},
+      {q:"নিমগাছকে ঘিরে কীসের স্তূপ জমেছে?",o:["শুকনো পাতার","শান দিয়ে বাঁধানো আবর্জনার","ইট-পাথরের","খড়কুটোর"],a:1},
+      {q:"হঠাৎ একদিন নিমগাছের সামনে কে এসে দাঁড়াল?",o:["একজন কবিরাজ","একজন নতুন ধরনের লোক (কবি)","একজন কাঠুরিয়া","একজন পথিক"],a:1},
+      {q:"নতুন ধরনের লোকটি নিমগাছের ছাল তুলল না, পাতা ছিঁড়ল না, ডাল ভাঙল না — সে কী করল?",o:["গাছের নিচে ঘুমিয়ে পড়ল","মুগ্ধ দৃষ্টিতে চেয়ে রইল শুধু","গাছের ছবি আঁকল","গাছটির গোড়ায় জল দিল"],a:1},
+      {q:"কবি নিমগাছের ফুলগুলোকে কীসের সাথে তুলনা করেছেন?",o:["মুক্তার মালার সাথে","একঝাঁক নক্ষত্রের সাথে","জোনাকি পোকার সাথে","বৃষ্টির ফোঁটার সাথে"],a:1},
+      {q:"কবি নিমগাছের পাতাগুলোকে কী বলে প্রশংসা করেছেন?",o:["সবুজ গালিচা","বাঃ, কী সুন্দর পাতাগুলি","প্রকৃতির অলংকার","সুশী
